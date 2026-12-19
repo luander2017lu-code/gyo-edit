@@ -1,0 +1,44 @@
+# GYO: regras do workspace de vídeo
+
+Ambiente editorial autônomo da GYO. **Responda e escreva sempre em português do Brasil.** Relatórios curtos, sem jargão, com caminho do arquivo e o que falta.
+
+## Processo de vídeo (obrigatório e automático; definido pelo operador em 19/12/2026)
+Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o operador precisar digitar barra ou citar skill**. Antes de começar, leia `maestro/PROCESSO-VIDEO.md` (quando cada etapa entra e como rodar) e, em cada etapa, leia a skill indicada:
+1. Direção: `openmontage`
+2. Referência, se houver: `reverse-any-video`
+3. Gancho e formato: `short-form-video`
+4. Textos e chamadas: `copywriting`
+5. Transcrição: Whisper local
+6. Corte e exportação: `ffmpeg-skill`
+7. Montagem: `hyperframes` + `hyperframes-cli`
+8. Legendas, títulos, motion e transições: `hyperframes-registry`
+9. B-roll: `motion-broll`
+10. Recorte de pessoa: `object-separation`
+11. Narração: `elevenlabs:text-to-speech` (conta da própria pessoa)
+12. Música: faixas do Mixkit em `biblioteca/musica/mixkit/` · Efeitos: `biblioteca/sfx/` e `openverse-sfx` · Imagens: Openverse
+13. Ritmo com a música: `beat-sync-editing`
+14. Análise do áudio: `earshot`
+15. Medidas por plataforma: `video-delivery-specs`
+
+- **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
+- `conhecimento/`, modelos, estilos aprovados, agentes `gyo-*` e skills de cliente ou do legado são consulta: entram quando o operador pedir naquele vídeo. O que ele pedir na conversa vence o processo.
+- `clientes/<cliente>/` é fonte de **fatos e marca**. Nunca leve dado de um cliente para outro.
+
+## Pastas
+`vídeos-brutos/<cliente>/` originais · `referências/<cliente>/` vídeos de inspiração (só para estudo) · `processamento/<job-id>/` sessão técnica (manifesto, análise, timeline, renders) · `exportação/<cliente>/` entregas · `clientes/<cliente>/` fatos e restrições · `biblioteca/` ativos com licença · `conhecimento/` princípios, preferências e correções com escopo · `maestro/` catálogo, auditoria, testes e ferramentas.
+
+## Ferramentas próprias (Python padrão, rodar da raiz)
+`maestro/ferramentas/job.py` (novo/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior) · `preflight.py`. Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.
+
+## Ambiente compartilhado (Windows e Mac)
+Esta pasta vem de um repositório **público**, usado por várias pessoas; ao abrir a sessão, ela se atualiza sozinha. Dados de clientes (`clientes/`), preferências e vídeos ficam só neste computador: nunca os coloque em outro arquivo do projeto.
+- **Caminhos:** `~` é a pasta do usuário e `<raiz do workspace>` é esta pasta. Nunca grave caminho fixo de um computador (`C:/Users/...`, `/Users/...`).
+- **Python:** `python` no Windows, `python3` no Mac. Os caminhos `.../Scripts/python.exe` das ferramentas valem nos dois (o instalador cria a ponte no Mac).
+- **Skills próprias** ficam em `skills/`; `~/.claude/skills/<nome>` é só um atalho para lá.
+- **"Envia a atualização":** só o dono do projeto consegue enviar. Para ele, mostre o que mudou e, com o ok do operador, rode `node instalador/gyo.mjs enviar "resumo" --sim`. Nunca envie sem ele pedir.
+- **"Como usar", "ajuda" ou dúvida sobre o ambiente:** mostre `COMECE-AQUI.md`. Quem usa pode não ser técnico: explique sem jargão e, se faltar informação no pedido, pergunte só o essencial.
+- **Ferramenta faltando:** `node instalador/gyo.mjs atualizar`. Ferramenta pública nova entra em `instalador/fontes.json`, com a versão exata.
+- **Créditos pagos:** antes de gastar crédito da conta da pessoa (ElevenLabs ou outra), diga o que vai usar e espere o ok.
+
+## Única regra fixa (operador, 19/12/2026)
+- **Não apagar os vídeos brutos nem os já entregues.** Exceção: uma nova entrega do mesmo vídeo substitui a última versão dele em `exportação/`, pelo `entregar.py`.

@@ -1,0 +1,628 @@
+{
+ "hyperframes": "0.10.2",
+ "skills_hyperframes": [
+  "hyperframes",
+  "hyperframes-cli",
+  "hyperframes-registry",
+  "media-use",
+  "reverse-any-video",
+  "style-sampling",
+  "figma",
+  "remotion-to-hyperframes",
+  "slideshow"
+ ],
+ "repositorios": [
+  {
+   "pasta": "AgriciDaniel__claude-shorts",
+   "repo": "https://github.com/AgriciDaniel/claude-shorts",
+   "versao": "a369fad9d84287edbb8fa3ab515f268e770f683b"
+  },
+  {
+   "pasta": "Barty-Bart__motion-graphics",
+   "repo": "https://github.com/Barty-Bart/motion-graphics",
+   "versao": "3d83d987d658601d8a1269eb691622bdcd427335"
+  },
+  {
+   "pasta": "CloudAI-X__threejs-skills",
+   "repo": "https://github.com/CloudAI-X/threejs-skills",
+   "versao": "0e181866f095b5f06d005133876e926515390d95"
+  },
+  {
+   "pasta": "Leonxlnx__cinetic",
+   "repo": "https://github.com/Leonxlnx/cinetic",
+   "versao": "95252313ff821e8c450455e13bdf013acb557369"
+  },
+  {
+   "pasta": "LottieFiles__motion-design-skill",
+   "repo": "https://github.com/LottieFiles/motion-design-skill",
+   "versao": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb"
+  },
+  {
+   "pasta": "NiazMorshed2007__reanimate",
+   "repo": "https://github.com/NiazMorshed2007/reanimate",
+   "versao": "3f7a55a2986a84ca2173e86ee9127eefe31d046d"
+  },
+  {
+   "pasta": "OpenMontageInc__OpenMontage",
+   "repo": "https://github.com/OpenMontageInc/OpenMontage",
+   "versao": "4b5c6d96a37d0e271737e51ba7e1ec4627eb5957"
+  },
+  {
+   "pasta": "Tejashmakwana__motionmaxxing",
+   "repo": "https://github.com/Tejashmakwana/motionmaxxing",
+   "versao": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c"
+  },
+  {
+   "pasta": "alchaincyf__huashu-art-motion",
+   "repo": "https://github.com/alchaincyf/huashu-art-motion",
+   "versao": "a6fccc853406f7e5ba844010098817ec31164ffd"
+  },
+  {
+   "pasta": "alexgreensh__anidoodle",
+   "repo": "https://github.com/alexgreensh/anidoodle",
+   "versao": "4c782c89199ed27ab6394b9b1a744eb61e9fc159"
+  },
+  {
+   "pasta": "anthropics__skills",
+   "repo": "https://github.com/anthropics/skills",
+   "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  {
+   "pasta": "ayghri__i-have-adhd",
+   "repo": "https://github.com/ayghri/i-have-adhd",
+   "versao": "a4335cffce3664fbbd2731f6f7f376972641a3d8"
+  },
+  {
+   "pasta": "blader__humanizer",
+   "repo": "https://github.com/blader/humanizer",
+   "versao": "a32f24407364c74c812b43c15926d638bee1e072"
+  },
+  {
+   "pasta": "coreyhaines31__marketingskills",
+   "repo": "https://github.com/coreyhaines31/marketingskills",
+   "versao": "b985a4d730746020a35e0cc5b40b41ce09b296d4"
+  },
+  {
+   "pasta": "greensock__gsap-skills",
+   "repo": "https://github.com/greensock/gsap-skills.git",
+   "versao": "aed9cfd3277740755f6bfc1155c7aa645403b760"
+  },
+  {
+   "pasta": "iart-ai__ad-video-skills",
+   "repo": "https://github.com/iart-ai/ad-video-skills.git",
+   "versao": "b4375b43d573c0a93257bcfbcdd907ce7d83be1d"
+  },
+  {
+   "pasta": "iart-ai__b-roll-skills",
+   "repo": "https://github.com/iart-ai/b-roll-skills.git",
+   "versao": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567"
+  },
+  {
+   "pasta": "iart-ai__data-animation-skills",
+   "repo": "https://github.com/iart-ai/data-animation-skills.git",
+   "versao": "49b0d47ab08621292daaf61ef4074f8532b5535f"
+  },
+  {
+   "pasta": "iart-ai__ecommerce-video-skills",
+   "repo": "https://github.com/iart-ai/ecommerce-video-skills.git",
+   "versao": "18bdc66e5bceb440dfeb48a933de5bce1bb33312"
+  },
+  {
+   "pasta": "iart-ai__explainer-video-skills",
+   "repo": "https://github.com/iart-ai/explainer-video-skills.git",
+   "versao": "9daaea4699611882d85b250ac75a9ae28ffc399e"
+  },
+  {
+   "pasta": "iart-ai__freelance-motion-skills",
+   "repo": "https://github.com/iart-ai/freelance-motion-skills.git",
+   "versao": "fbee875e94fd2c8cbc499b7d259a1d228220516a"
+  },
+  {
+   "pasta": "iart-ai__generative-illustration-skills",
+   "repo": "https://github.com/iart-ai/generative-illustration-skills.git",
+   "versao": "0663e9c405ebb3d9f06bdfbe212ab977a096ddd5"
+  },
+  {
+   "pasta": "iart-ai__javascript-animation-skills",
+   "repo": "https://github.com/iart-ai/javascript-animation-skills.git",
+   "versao": "096fc18e7db291ea4e00f124df5da370113156b6"
+  },
+  {
+   "pasta": "iart-ai__kinetic-typography-skills",
+   "repo": "https://github.com/iart-ai/kinetic-typography-skills.git",
+   "versao": "d87bc83a5f143e6277738d6745b238aae408751d"
+  },
+  {
+   "pasta": "iart-ai__lower-thirds-skills",
+   "repo": "https://github.com/iart-ai/lower-thirds-skills.git",
+   "versao": "58d3623da95a2c97a4890a2d3f6d9d67e040b3d7"
+  },
+  {
+   "pasta": "iart-ai__manim-skills",
+   "repo": "https://github.com/iart-ai/manim-skills.git",
+   "versao": "94205f2533c999da05ea5061ca1eb14ad7e89179"
+  },
+  {
+   "pasta": "iart-ai__map-animation-skills",
+   "repo": "https://github.com/iart-ai/map-animation-skills.git",
+   "versao": "b612231d0c3b084dca47cc244c6802728d68d4c1"
+  },
+  {
+   "pasta": "iart-ai__motion-design-skills",
+   "repo": "https://github.com/iart-ai/motion-design-skills.git",
+   "versao": "1af52293e16d104cf95e2f56f8b13b73a1e5d476"
+  },
+  {
+   "pasta": "iart-ai__motion-skills",
+   "repo": "https://github.com/iart-ai/motion-skills",
+   "versao": "18940c52ec655288d6c1decaeb4c20e32eab990b"
+  },
+  {
+   "pasta": "iart-ai__talking-head-skills",
+   "repo": "https://github.com/iart-ai/talking-head-skills.git",
+   "versao": "eac1f6b01467f6f95d8ab7602310ba0ff67ed91b"
+  },
+  {
+   "pasta": "iart-ai__text-message-video-skills",
+   "repo": "https://github.com/iart-ai/text-message-video-skills.git",
+   "versao": "f19d6d8d0ed470e5e8a32764389f0784563fa319"
+  },
+  {
+   "pasta": "iart-ai__tiktok-video-skills",
+   "repo": "https://github.com/iart-ai/tiktok-video-skills.git",
+   "versao": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5"
+  },
+  {
+   "pasta": "iart-ai__web-animation-skills",
+   "repo": "https://github.com/iart-ai/web-animation-skills.git",
+   "versao": "4aeef54b92e68befcc13c78474921daffb879e81"
+  },
+  {
+   "pasta": "iart-ai__webgl-animation-skills",
+   "repo": "https://github.com/iart-ai/webgl-animation-skills.git",
+   "versao": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32"
+  },
+  {
+   "pasta": "iart-ai__youtube-video-skills",
+   "repo": "https://github.com/iart-ai/youtube-video-skills.git",
+   "versao": "56115b5b31972e8cd63d9682ec90d7e06d991b86"
+  },
+  {
+   "pasta": "kajisho5__ffmpeg-skill",
+   "repo": "https://github.com/kajisho5/ffmpeg-skill",
+   "versao": "f282621d55f25e8ded02afb369e7b996918b6854"
+  },
+  {
+   "pasta": "mattpocock__skills",
+   "repo": "https://github.com/mattpocock/skills",
+   "versao": "9169c92c5e536f285f006f878095963b4afc675e"
+  },
+  {
+   "pasta": "mattypark__Motion-graphics-skill",
+   "repo": "https://github.com/mattypark/Motion-graphics-skill",
+   "versao": "5db5896235cb2894dab70a94e89d004dfc28d444"
+  },
+  {
+   "pasta": "pbakaus__impeccable",
+   "repo": "https://github.com/pbakaus/impeccable.git",
+   "versao": "41a6f566f600a2519f80bb26ae4c17b4ce04693e"
+  },
+  {
+   "pasta": "remotion-dev__skills",
+   "repo": "https://github.com/remotion-dev/skills",
+   "versao": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  {
+   "pasta": "ychoi-kr__claude-ffmpeg-skill",
+   "repo": "https://github.com/ychoi-kr/claude-ffmpeg-skill",
+   "versao": "b88cb5ce08337ab55c66c67674100b8de29cf232"
+  },
+  {
+   "pasta": "Vincentwei1021__mg-styles-15",
+   "repo": "https://github.com/Vincentwei1021/mg-styles-15",
+   "versao": "3d7fcf76ecfb6aabd5f7f8d07f7a6f9324278f1e"
+  }
+ ],
+ "broll": [
+  {
+   "nome": "mixkit_mixkit_woman-applying-nail-polish-to-manicure-client-13088.mp4",
+   "url": "https://assets.mixkit.co/videos/13088/13088-720.mp4",
+   "bytes": 3837932
+  },
+  {
+   "nome": "mixkit_mixkit_applying-nail-polish-to-clients-hand-13084.mp4",
+   "url": "https://assets.mixkit.co/videos/13084/13084-720.mp4",
+   "bytes": 2024698
+  },
+  {
+   "nome": "mixkit_mixkit_15804.mp4",
+   "url": "https://assets.mixkit.co/videos/15804/15804-720.mp4",
+   "bytes": 3376637
+  },
+  {
+   "nome": "mixkit_mixkit_7167.mp4",
+   "url": "https://assets.mixkit.co/videos/7167/7167-720.mp4",
+   "bytes": 8491167
+  },
+  {
+   "nome": "mixkit_mixkit_5321.mp4",
+   "url": "https://assets.mixkit.co/videos/5321/5321-1080.mp4",
+   "bytes": 54556499
+  },
+  {
+   "nome": "mixkit_mixkit_22042.mp4",
+   "url": "https://assets.mixkit.co/videos/22042/22042-720.mp4",
+   "bytes": 9672602
+  },
+  {
+   "nome": "mixkit_mixkit_upset-woman-sitting-on-the-floor-4500.mp4",
+   "url": "https://assets.mixkit.co/videos/4500/4500-720.mp4",
+   "bytes": 5549619
+  },
+  {
+   "nome": "mixkit_mixkit_woman-standing-on-bathroom-scales-24849.mp4",
+   "url": "https://assets.mixkit.co/videos/24849/24849-720.mp4",
+   "bytes": 5030609
+  },
+  {
+   "nome": "mixkit_mixkit_closeup-of-manicurist-filing-womans-nails-15804.mp4",
+   "url": "https://assets.mixkit.co/videos/15804/15804-720.mp4",
+   "bytes": 3376637
+  },
+  {
+   "nome": "mixkit_mixkit_scientist-working-with-blood-in-a-laboratory-4711.mp4",
+   "url": "https://assets.mixkit.co/videos/4711/4711-720.mp4",
+   "bytes": 3912179
+  },
+  {
+   "nome": "mixkit_mixkit_doctor-examining-a-blood-test-wearing-mask-33738.mp4",
+   "url": "https://assets.mixkit.co/videos/33738/33738-720.mp4",
+   "bytes": 3001649
+  },
+  {
+   "nome": "mixkit_mixkit_47783.mp4",
+   "url": "https://assets.mixkit.co/videos/47783/47783-720.mp4",
+   "bytes": 9476167
+  },
+  {
+   "nome": "mixkit_mixkit_4719.mp4",
+   "url": "https://assets.mixkit.co/videos/4719/4719-1080.mp4",
+   "bytes": 42500072
+  },
+  {
+   "nome": "mixkit_mixkit_doctor-at-home-consultation-4582.mp4",
+   "url": "https://assets.mixkit.co/videos/4582/4582-720.mp4",
+   "bytes": 3361783
+  },
+  {
+   "nome": "mixkit_mixkit_sick-man-in-online-video-consultation-with-doctor-5421.mp4",
+   "url": "https://assets.mixkit.co/videos/5421/5421-720.mp4",
+   "bytes": 3020584
+  },
+  {
+   "nome": "mixkit_mixkit_a-tired-woman-cleaning-the-home-23181.mp4",
+   "url": "https://assets.mixkit.co/videos/23181/23181-720.mp4",
+   "bytes": 3414160
+  },
+  {
+   "nome": "mixkit_mixkit_face-of-a-sleepy-woman-lying-in-her-bed-51405.mp4",
+   "url": "https://assets.mixkit.co/videos/51405/51405-720.mp4",
+   "bytes": 6424512
+  },
+  {
+   "nome": "mixkit_mixkit_45697.mp4",
+   "url": "https://assets.mixkit.co/videos/45697/45697-720.mp4",
+   "bytes": 4251396
+  },
+  {
+   "nome": "mixkit_mixkit_33376.mp4",
+   "url": "https://assets.mixkit.co/videos/33376/33376-720.mp4",
+   "bytes": 10029890
+  },
+  {
+   "nome": "mixkit_mixkit_woman-sleeping-on-her-back-at-night-48732.mp4",
+   "url": "https://assets.mixkit.co/videos/48732/48732-720.mp4",
+   "bytes": 3080564
+  },
+  {
+   "nome": "mixkit_mixkit_woman-sleeping-in-her-bed-in-dim-blue-light-33550.mp4",
+   "url": "https://assets.mixkit.co/videos/33550/33550-720.mp4",
+   "bytes": 3622340
+  },
+  {
+   "nome": "mixkit_mixkit_womans-legs-in-jeans-walk-through-forest-15905.mp4",
+   "url": "https://assets.mixkit.co/videos/15905/15905-720.mp4",
+   "bytes": 3648457
+  },
+  {
+   "nome": "mixkit_mixkit_woman-using-leg-press-machine-at-the-gym-100518.mp4",
+   "bytes": 3046042,
+   "url": "https://assets.mixkit.co/active_storage/video_items/100518/1725325383/100518-video-720.mp4"
+  },
+  {
+   "nome": "mixkit_mixkit_a-young-beautiful-woman-exercises-his-toned-body-at-the-52109.mp4",
+   "url": "https://assets.mixkit.co/videos/52109/52109-720.mp4",
+   "bytes": 3684760
+  },
+  {
+   "nome": "mixkit_mixkit_woman-using-a-gym-machine-for-strength-training-100523.mp4",
+   "bytes": 5765679,
+   "url": "https://assets.mixkit.co/active_storage/video_items/100523/1725383056/100523-video-720.mp4"
+  },
+  {
+   "nome": "mixkit_mixkit_43912.mp4",
+   "url": "https://assets.mixkit.co/videos/43912/43912-1080.mp4",
+   "bytes": 17967663
+  },
+  {
+   "nome": "mixkit_mixkit_40524.mp4",
+   "url": "https://assets.mixkit.co/videos/40524/40524-1080.mp4",
+   "bytes": 52619507
+  },
+  {
+   "nome": "mixkit_mixkit_1446.mp4",
+   "url": "https://assets.mixkit.co/videos/1446/1446-1080.mp4",
+   "bytes": 52645083
+  },
+  {
+   "nome": "mixkit_mixkit_46085.mp4",
+   "url": "https://assets.mixkit.co/videos/46085/46085-720.mp4",
+   "bytes": 2835314
+  },
+  {
+   "nome": "mixkit_mixkit_legs-walking-on-a-stream-and-then-falling-7209.mp4",
+   "url": "https://assets.mixkit.co/videos/7209/7209-720.mp4",
+   "bytes": 10346767
+  },
+  {
+   "nome": "mixkit_mixkit_close-up-of-a-horses-legs-as-they-walk-around-45839.mp4",
+   "url": "https://assets.mixkit.co/videos/45839/45839-720.mp4",
+   "bytes": 4889320
+  },
+  {
+   "nome": "mixkit_mixkit_2856.mp4",
+   "url": "https://assets.mixkit.co/videos/2856/2856-1080.mp4",
+   "bytes": 39056245
+  },
+  {
+   "nome": "mixkit_mixkit_17540.mp4",
+   "url": "https://assets.mixkit.co/videos/17540/17540-720.mp4",
+   "bytes": 7236007
+  },
+  {
+   "nome": "mixkit_mixkit_5433.mp4",
+   "url": "https://assets.mixkit.co/videos/5433/5433-720.mp4",
+   "bytes": 5961921
+  },
+  {
+   "nome": "mixkit_mixkit_34235.mp4",
+   "url": "https://assets.mixkit.co/videos/34235/34235-720.mp4",
+   "bytes": 4851617
+  },
+  {
+   "nome": "mixkit_mixkit_young-woman-brushing-her-hair-in-the-mirror-36400.mp4",
+   "url": "https://assets.mixkit.co/videos/36400/36400-720.mp4",
+   "bytes": 6938768
+  },
+  {
+   "nome": "mixkit_mixkit_woman-brushing-her-hair-with-a-comb-11610.mp4",
+   "url": "https://assets.mixkit.co/videos/11610/11610-720.mp4",
+   "bytes": 5969362
+  },
+  {
+   "nome": "mixkit_mixkit_reflection-in-a-womans-mirror-as-she-ties-her-hair-10458.mp4",
+   "url": "https://assets.mixkit.co/videos/10458/10458-720.mp4",
+   "bytes": 4294522
+  },
+  {
+   "nome": "mixkit_mixkit_in-front-of-the-bathroom-mirror-a-young-woman-delicately-51181.mp4",
+   "url": "https://assets.mixkit.co/videos/51181/51181-720.mp4",
+   "bytes": 6214237
+  },
+  {
+   "nome": "mixkit_mixkit_woman-stressed-and-wailing-profile-view-4700.mp4",
+   "url": "https://assets.mixkit.co/videos/4700/4700-720.mp4",
+   "bytes": 2236613
+  },
+  {
+   "nome": "mixkit_mixkit_woman-playing-with-a-stress-ball-6427.mp4",
+   "url": "https://assets.mixkit.co/videos/6427/6427-720.mp4",
+   "bytes": 7949444
+  },
+  {
+   "nome": "mixkit_mixkit_worried-and-sad-woman-outdoors-8739.mp4",
+   "url": "https://assets.mixkit.co/videos/8739/8739-720.mp4",
+   "bytes": 4580261
+  },
+  {
+   "nome": "mixkit_mixkit_woman-thinking-and-writing-14762.mp4",
+   "url": "https://assets.mixkit.co/videos/14762/14762-720.mp4",
+   "bytes": 3739746
+  },
+  {
+   "nome": "mixkit_mixkit_50755.mp4",
+   "url": "https://assets.mixkit.co/videos/50755/50755-1080.mp4",
+   "bytes": 113547102
+  },
+  {
+   "nome": "mixkit_mixkit_20685.mp4",
+   "url": "https://assets.mixkit.co/videos/20685/20685-720.mp4",
+   "bytes": 11837389
+  },
+  {
+   "nome": "mixkit_mixkit_close-up-of-a-smiling-womans-face-33553.mp4",
+   "url": "https://assets.mixkit.co/videos/33553/33553-720.mp4",
+   "bytes": 7119909
+  },
+  {
+   "nome": "mixkit_mixkit_a-young-smiling-woman-enjoys-social-media-scrolling-on-her-100067.mp4",
+   "bytes": 5939618,
+   "url": "https://assets.mixkit.co/active_storage/video_items/100067/1719879296/100067-video-720.mp4"
+  },
+  {
+   "nome": "mixkit_mixkit_woman-doctor-checking-boys-vision-13074.mp4",
+   "url": "https://assets.mixkit.co/videos/13074/13074-720.mp4",
+   "bytes": 2440857
+  },
+  {
+   "nome": "mixkit_mixkit_doctor-visiting-a-woman-at-home-26245.mp4",
+   "url": "https://assets.mixkit.co/videos/26245/26245-720.mp4",
+   "bytes": 22990600
+  },
+  {
+   "nome": "mixkit_mixkit_people-selecting-fruit-and-vegetables-at-an-outdoor-market-983.mp4",
+   "url": "https://assets.mixkit.co/videos/983/983-720.mp4",
+   "bytes": 9685417
+  },
+  {
+   "nome": "mixkit_mixkit_presentation-of-many-fruits-and-vegetables-10421.mp4",
+   "url": "https://assets.mixkit.co/videos/10421/10421-720.mp4",
+   "bytes": 3904132
+  },
+  {
+   "nome": "mixkit_mixkit_16420.mp4",
+   "url": "https://assets.mixkit.co/videos/16420/16420-720.mp4",
+   "bytes": 9523568
+  },
+  {
+   "nome": "mixkit_mixkit_25586.mp4",
+   "url": "https://assets.mixkit.co/videos/25586/25586-1080.mp4",
+   "bytes": 70252753
+  },
+  {
+   "nome": "mixkit_mixkit_25589.mp4",
+   "url": "https://assets.mixkit.co/videos/25589/25589-1080.mp4",
+   "bytes": 65837355
+  },
+  {
+   "nome": "mixkit_mixkit_33468.mp4",
+   "url": "https://assets.mixkit.co/videos/33468/33468-720.mp4",
+   "bytes": 9071849
+  },
+  {
+   "nome": "mixkit_mixkit_46748.mp4",
+   "url": "https://assets.mixkit.co/videos/46748/46748-720.mp4",
+   "bytes": 11281634
+  },
+  {
+   "nome": "mixkit_mixkit_51394.mp4",
+   "url": "https://assets.mixkit.co/videos/51394/51394-1080.mp4",
+   "bytes": 128269492
+  },
+  {
+   "nome": "mixkit_mixkit_51399.mp4",
+   "url": "https://assets.mixkit.co/videos/51399/51399-1080.mp4",
+   "bytes": 62229016
+  },
+  {
+   "nome": "mixkit_mixkit_8739.mp4",
+   "url": "https://assets.mixkit.co/videos/8739/8739-1080.mp4",
+   "bytes": 46502910
+  },
+  {
+   "nome": "mixkit_mixkit_a-young-smiling-woman-sitting-on-a-comfy-couch-using-100053.mp4",
+   "bytes": 4000347,
+   "url": "https://assets.mixkit.co/active_storage/video_items/100053/1719877679/100053-video-720.mp4"
+  },
+  {
+   "nome": "mixkit_mixkit_doctor-prepares-patient-for-brain-scan-in-hospital-5639.mp4",
+   "url": "https://assets.mixkit.co/videos/5639/5639-720.mp4",
+   "bytes": 3755249
+  },
+  {
+   "nome": "mixkit_mixkit_doctor-shows-patient-brain-scan-on-large-screen-5642.mp4",
+   "url": "https://assets.mixkit.co/videos/5642/5642-720.mp4",
+   "bytes": 3118487
+  },
+  {
+   "nome": "mixkit_mixkit_doctor-writes-patient-records-48385.mp4",
+   "url": "https://assets.mixkit.co/videos/48385/48385-720.mp4",
+   "bytes": 7497219
+  },
+  {
+   "nome": "mixkit_mixkit_nervous-woman-waits-alone-at-outdoor-restaurant-12839.mp4",
+   "url": "https://assets.mixkit.co/videos/12839/12839-720.mp4",
+   "bytes": 1870010
+  },
+  {
+   "nome": "mixkit_mixkit_suspenseful-moment-of-a-woman-in-dramatic-shadows-100568.mp4",
+   "bytes": 3936307,
+   "url": "https://assets.mixkit.co/active_storage/video_items/100568/1726602707/100568-video-720.mp4"
+  }
+ ],
+ "rea_video": {
+  "repo": "https://github.com/JuneYaooo/rea-video",
+  "versao": "22a17a4492c94e4955f891d1510abd9feef51e30"
+ },
+ "rvm": {
+  "url": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
+  "bytes": 14975696,
+  "sha256": "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828"
+ },
+ "earshot": {
+  "repo": "https://github.com/Leonxlnx/earshot",
+  "versao": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+ },
+ "musicas": [
+  {
+   "nome": "stylz.mp3",
+   "url": "https://assets.mixkit.co/music/47/47.mp3",
+   "bytes": 3188363
+  },
+  {
+   "nome": "sleepy-cat.mp3",
+   "url": "https://assets.mixkit.co/music/135/135.mp3",
+   "bytes": 3813190
+  },
+  {
+   "nome": "digital-clouds.mp3",
+   "url": "https://assets.mixkit.co/music/175/175.mp3",
+   "bytes": 3232566
+  },
+  {
+   "nome": "the-hamptons.mp3",
+   "url": "https://assets.mixkit.co/music/331/331.mp3",
+   "bytes": 3128886
+  },
+  {
+   "nome": "r-b-vibes-1.mp3",
+   "url": "https://assets.mixkit.co/music/685/685.mp3",
+   "bytes": 5806615
+  },
+  {
+   "nome": "pop-05.mp3",
+   "url": "https://assets.mixkit.co/music/695/695.mp3",
+   "bytes": 4933889
+  },
+  {
+   "nome": "pop-07.mp3",
+   "url": "https://assets.mixkit.co/music/699/699.mp3",
+   "bytes": 4184070
+  },
+  {
+   "nome": "hip-hop-02.mp3",
+   "url": "https://assets.mixkit.co/music/738/738.mp3",
+   "bytes": 4600684
+  },
+  {
+   "nome": "romantic-05.mp3",
+   "url": "https://assets.mixkit.co/music/759/759.mp3",
+   "bytes": 4480521
+  },
+  {
+   "nome": "lo-fi-01.mp3",
+   "url": "https://assets.mixkit.co/music/763/763.mp3",
+   "bytes": 4095999
+  },
+  {
+   "nome": "lo-fi-02.mp3",
+   "url": "https://assets.mixkit.co/music/764/764.mp3",
+   "bytes": 3926725
+  },
+  {
+   "nome": "lo-fi-04.mp3",
+   "url": "https://assets.mixkit.co/music/766/766.mp3",
+   "bytes": 6574497
+  }
+ ]
+}

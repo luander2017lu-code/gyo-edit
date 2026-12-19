@@ -1,0 +1,30 @@
+# Mídia de trabalho: fica só em cada computador
+/vídeos-brutos/
+/referências/
+/processamento/
+/exportação/
+# Baixado do Mixkit pelo instalador
+/biblioteca/broll/mixkit/
+/biblioteca/musica/
+# Dados de clientes e preferências: ficam só em cada computador
+/clientes/*
+!/clientes/README.md
+/conhecimento/preferencias-operador.md
+/conhecimento/correcoes.md
+# Gerado em cada computador
+/maestro/preflight.json
+/maestro/catalogo.json
+/maestro/catalogo-mudancas.md
+/maestro/testes/sandbox/
+/maestro/testes/resultado-automatico.json
+node_modules/
+__pycache__/
+.venv/
+venv/
+*.tmp
+*.parcial
+.DS_Store
+# Nunca enviar
+.env*
+.claude/settings.local.json
+perfil-chrome/

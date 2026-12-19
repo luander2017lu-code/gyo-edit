@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "earshot": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "instalador/earshot.mjs"
+      ]
+    },
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.elevenlabs.io/v1/mcp"
+    }
+  }
+}
