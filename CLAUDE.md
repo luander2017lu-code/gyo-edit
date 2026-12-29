@@ -21,6 +21,7 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 15. Medidas por plataforma: `video-delivery-specs`
 
 - **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
+- **Vídeo de produto (Shopee, TikTok Shop, Mercado Livre, link de anúncio):** use a skill `gyo-ecommerce` sem precisar pedir. Nela, a narração é do VoiceStudio local no lugar da etapa 11, e todo ajuste, aprovação ou resultado que a pessoa contar é registrado na memória da skill.
 - `conhecimento/`, modelos, estilos aprovados, agentes `gyo-*` e skills de cliente ou do legado são consulta: entram quando o operador pedir naquele vídeo. O que ele pedir na conversa vence o processo.
 - `clientes/<cliente>/` é fonte de **fatos e marca**. Nunca leve dado de um cliente para outro.
 
@@ -28,7 +29,7 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 `vídeos-brutos/<cliente>/` originais · `referências/<cliente>/` vídeos de inspiração (só para estudo) · `processamento/<job-id>/` sessão técnica (manifesto, análise, timeline, renders) · `exportação/<cliente>/` entregas · `clientes/<cliente>/` fatos e restrições · `biblioteca/` ativos com licença · `conhecimento/` princípios, preferências e correções com escopo · `maestro/` catálogo, auditoria, testes e ferramentas.
 
 ## Ferramentas próprias (Python padrão, rodar da raiz)
-`maestro/ferramentas/job.py` (novo/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior) · `preflight.py`. Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.
+`maestro/ferramentas/job.py` (novo/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior) · `preflight.py` · `avisar.py` (fala em voz alta quando o vídeo é entregue; só liga se a pessoa pedir). Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.
 
 ## Ambiente compartilhado (Windows e Mac)
 Esta pasta vem de um repositório **público**, usado por várias pessoas; ao abrir a sessão, ela se atualiza sozinha. Dados de clientes (`clientes/`), preferências e vídeos ficam só neste computador: nunca os coloque em outro arquivo do projeto.

@@ -32,6 +32,24 @@ O Claude estuda o ritmo, a legenda e os efeitos da referência e aplica a ideia 
 
 Não sabe que estilo pedir? Escreva: "me sugira três caminhos para este vídeo antes de editar".
 
+## Vídeo de produto para loja (Shopee, TikTok Shop, Mercado Livre)
+
+Envie o link do anúncio. Se tiver fotos ou gravações do produto, coloque em `vídeos-brutos/<loja>/`.
+
+> Crie um vídeo deste produto: [link]. Loja: [nome]. Voz [feminina ou masculina].
+
+Para fazer vários de uma vez (só Shopee), envie o link da loja. O Claude descobre quais produtos ainda não têm vídeo e faz até 5 por vez, um por produto:
+
+> Gere o bloco de vídeos da loja [nome]: [link da loja].
+
+A narração é feita no seu computador pelo VoiceStudio, que precisa estar instalado e aberto. Peça os ajustes normalmente: a cada retorno seu, o Claude aprende o seu gosto e usa no próximo. Para ver, pergunte "o que você já aprendeu sobre os meus vídeos de produto?".
+
+## Aviso falado
+
+Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça:
+
+> Me avise em voz alta quando os vídeos ficarem prontos. Fale: "Pronto, [seu nome]!".
+
 ## O que acontece depois do pedido
 
 1. O Claude assiste e transcreve o material.

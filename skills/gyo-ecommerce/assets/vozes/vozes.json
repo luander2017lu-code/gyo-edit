@@ -1,0 +1,9 @@
+{
+ "motor": "voxcpm2",
+ "modelo": "openbmb/VoxCPM2",
+ "passos": 8,
+ "velocidade": 1.0,
+ "forca": 2.0,
+ "feminina": {"perfil": "GYO Feminina", "audio": "feminina.wav", "texto": "Hora da troca, o bebê não para quieto, e cadê o lenço?", "semente": 7},
+ "masculina": {"perfil": "GYO Masculina", "audio": "masculina.wav", "texto": "Olha que prático! Encaixou, abriu, puxou. E o melhor, você usa com uma mão só.", "semente": 7}
+}

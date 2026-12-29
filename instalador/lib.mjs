@@ -60,9 +60,41 @@ export function ligar(alvo, atalho) {
 
 export function guardar(p) {
   fs.mkdirSync(BACKUP, { recursive: true });
-  const destino = path.join(BACKUP, path.basename(p));
+  let destino = path.join(BACKUP, path.basename(p));
+  for (let i = 2; existe(destino); i++) destino = path.join(BACKUP, `${path.basename(p)}-${i}`);   // dois itens com o mesmo nome não se sobrescrevem
   fs.renameSync(p, destino);
   console.log(`   já existia: guardei em ${destino}`);
+}
+
+/** Baixa um repositório público para uma pasta ao lado e só então o coloca no lugar: download interrompido não deixa cópia quebrada. */
+function clonar(url, destino) {
+  const tmp = destino + '.parcial';
+  fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  rodar('git', ['clone', '--quiet', '--no-checkout', url, tmp]);
+  fs.renameSync(tmp, destino);
+}
+
+/** Deixa o repositório público na versão exata de fontes.json. Cópia quebrada (por exemplo, de um download interrompido) é guardada e baixada de novo. */
+export function repositorio(f, destino) {
+  const git = (...a) => rodar('git', ['-C', destino, ...a], { tolerar: true });
+  const versao = () => git('-c', 'advice.detachedHead=false', '-c', 'core.longpaths=true', 'checkout', '--quiet', '--force', f.versao).ok;
+  if (existe(path.join(destino, '.git'))) {
+    if (git('rev-parse', 'HEAD').saida === f.versao && existe(path.join(destino, '.git', 'index')) && git('cat-file', '-e', f.versao + '^{tree}').ok) return;
+    if (!git('cat-file', '-e', f.versao).ok) git('fetch', '--quiet', 'origin');
+    if (versao()) return;
+    guardar(destino);                                              // não deu: a cópia está quebrada
+  } else if (existe(destino)) guardar(destino);
+  clonar(f.repo, destino);
+  if (!versao()) {
+    git('fetch', '--quiet', 'origin');
+    if (!versao()) throw new Error('a versão ' + f.versao.slice(0, 7) + ' não existe mais em ' + f.repo);
+  }
+}
+
+/** Abre a pasta no Finder (Mac) ou no Explorer (Windows). Se não der, segue sem avisar. */
+export function abrirPasta(p) {
+  try { rodar(WIN ? 'explorer' : MAC ? 'open' : 'xdg-open', [p], { tolerar: true, timeout: 10000 }); } catch { /* sem janela gráfica */ }
 }
 
 /** Liga as skills próprias do repositório em ~/.claude/skills. */

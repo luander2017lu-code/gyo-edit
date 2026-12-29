@@ -68,7 +68,9 @@ def main(argv=None):
         if not a.previa:
             m["estado"] = "entregue"; m["historico"].append({"em": agora(), "estado": "entregue", "nota": dest})
         salvar_manifesto(a.job, m)
-        print("ENTREGUE:", dest, "| substituiu a versão anterior" if troca else "", "| prévia" if a.previa else "")
+        print("ENTREGUE:", dest, "| substituiu a versão anterior" if troca else "", "| prévia" if a.previa else "", flush=True)
+        if not a.previa:
+            import avisar; avisar.avisar()
         return 0
     except ErroMaestro as e:
         print("ERRO:", e, file=sys.stderr); return 2

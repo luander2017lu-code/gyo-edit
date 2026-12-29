@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- EXEMPLO de catálogo com contador (16,1 s, batida de 95 BPM). Não renderiza sozinho: faltam as imagens.
+Trocar: assets/c1..c6.png (peças recortadas 900x900, fundo transparente), massa/biscoito*/verso (cena de uso deste produto),
+assets/fonts/InterTight.ttf (biblioteca/fontes), lib/gsap.min.js, assets/som.wav e todos os textos.
+Tempos: B = uma batida. Contador em B*3, uso em Z, onde serve em Q, medida em V, final em K. Ajustar à fala do novo vídeo. --><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920"><title>Exemplo: catálogo com contador</title><style>
+@font-face{font-family:IT;src:url(assets/fonts/InterTight.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:#CDCBFD}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IT;color:#2C0A63}
+.f{position:absolute;inset:0;width:1080px;height:1920px}#bg{background:#CDCBFD}
+.tit{position:absolute;left:120px;top:296px;width:800px;font-weight:830;font-size:118px;line-height:.98;letter-spacing:-.045em}.tit span{display:inline-block;white-space:pre}
+.c{position:absolute;left:0;top:0;width:900px;height:900px;filter:drop-shadow(0 26px 22px rgba(44,10,99,.32))}
+#cont{position:absolute;left:120px;top:290px;font-weight:850;font-size:210px;letter-spacing:-.06em;line-height:1}#cont small{font-size:92px;font-weight:700;letter-spacing:-.03em}
+.dm{position:absolute;left:90px;top:560px;width:900px;height:900px}.dm img{position:absolute;inset:0;width:900px;height:900px}
+#massa{position:absolute;left:0;top:480px;width:1080px;height:1100px;filter:drop-shadow(0 22px 26px rgba(90,40,10,.28))}
+#marca{position:absolute;left:0;top:0;width:900px;height:900px;filter:drop-shadow(0 0 5px rgba(95,55,20,.75))}
+#fl{position:absolute;left:0;top:0;width:900px;height:900px;transform-style:preserve-3d}#fl img{position:absolute;inset:0;width:900px;height:900px;backface-visibility:hidden}#vs{transform:rotateY(180deg)}
+#sombra{position:absolute;left:0;top:0;width:900px;height:900px;filter:brightness(0) blur(26px);opacity:.4}
+#av{position:absolute;left:120px;top:1440px;line-height:1.05;font-weight:600;font-size:32px;color:#5B2C12}
+.bb{position:absolute;left:90px;top:590px;width:900px;height:900px;filter:drop-shadow(0 24px 22px rgba(40,10,70,.30))}
+.tm{position:absolute;left:120px;top:300px;font-weight:840;font-size:128px;line-height:.95;letter-spacing:-.05em;width:840px}
+#qd{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.n{position:absolute;font-weight:840;font-size:120px;letter-spacing:-.045em;line-height:1;white-space:nowrap}.n small{font-size:60px}
+#btn{position:absolute;left:120px;top:560px;height:112px;padding:0 48px;border-radius:60px;background:#5A14C8;color:#FFF;font-weight:780;font-size:52px;line-height:106px;letter-spacing:-.02em;white-space:nowrap}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.105" data-width="1080" data-height="1920">
+<div class="f" id="bg"></div>
+<div class="f" id="gr"><img class="c" id="c1" src="assets/c1.png" alt=""><img class="c" id="c2" src="assets/c2.png" alt=""><img class="c" id="c3" src="assets/c3.png" alt=""><img class="c" id="c4" src="assets/c4.png" alt=""><img class="c" id="c5" src="assets/c5.png" alt=""><img class="c" id="c6" src="assets/c6.png" alt=""></div>
+<div class="tit" id="t1"><span>6 peças</span><br><span>de &lt;tema&gt;</span></div>
+<div id="cont"><span id="ct">1</span><small>/6</small></div>
+<div class="f" id="me"><img id="massa" src="assets/massa.png" alt=""><div class="dm" id="dm"><img id="marca" src="assets/biscoito.png" alt=""><img id="sombra" src="assets/verso.png" alt=""><div id="fl"><img src="assets/c1.png" alt=""><img id="vs" src="assets/verso.png" alt=""></div></div>
+<div class="tit" id="t3" style="color:#4A1D0A"><span id="t3a">Apertou:</span><br><span id="t3b">corta </span><span id="t3c">e marca.</span></div><div id="av">Imagem<br>ilustrativa</div></div>
+<img class="bb" id="b1" src="assets/biscoito.png" alt=""><img class="bb" id="b2" src="assets/biscoito-branca.png" alt=""><img class="bb" id="b3" src="assets/biscoito-azul.png" alt="">
+<div class="tm" id="m1">Biscoito</div><div class="tm" id="m2">Pasta<br>americana</div><div class="tm" id="m3">Biscuit<br>e massinha</div>
+<svg id="qd" viewBox="0 0 1080 1920" fill="none" stroke="#2C0A63" stroke-width="7" stroke-linecap="round"><path id="qx" pathLength="1" d="M230 1478V1522M230 1500H890M890 1478V1522"/><path id="qy" pathLength="1" d="M158 780H202M180 780V1440M158 1440H202"/></svg>
+<div class="n" id="n1" style="left:120px;top:300px">7 × 7 <small>cm</small></div><div class="n" id="n2" style="left:120px;top:430px;font-size:62px">1,6 <small style="font-size:46px;letter-spacing:-.015em">cm de espessura</small></div>
+<div class="tit" id="t6"><span>Leve </span><span>os seis.</span></div><div id="btn">Toque no produto</div>
+<audio id="som" src="assets/som.wav" data-start="0" data-duration="16.105" data-track-index="10" data-volume="1"></audio>
+</div><script src="lib/gsap.min.js"></script><script>
+const tl=gsap.timeline({paused:true}),S=(e,v,t)=>tl.set(e,v,t),T=(e,v,t)=>tl.to(e,v,t),F=(e,a,b,t)=>tl.fromTo(e,a,{immediateRender:false,...("autoAlpha" in a?{autoAlpha:a.autoAlpha}:{}),...b},t);
+const B=60/95,cs=[1,2,3,4,5,6].map(i=>"#c"+i),pos=(i,s,y0,gx,gy)=>({x:540-450+(i%3-1)*gx,y:y0+(i/3|0)*gy-450,scale:s});
+gsap.set(["#root","#gr","#dm"],{perspective:2200});gsap.set(["#cont","#me","#t6","#btn",".bb",".tm","#qd",".n"],{autoAlpha:0});
+// 1 os seis juntos
+cs.forEach((c,i)=>{const p=pos(i,.385,800,318,400);gsap.set(c,p);F(c,{scale:.33,rotation:[-9,7,-6,8,-7,9][i]},{scale:.385,rotation:0,duration:.42,ease:"back.out(2.4)"},.03+i*.05);
+T(c,{keyframes:[{y:p.y-34,duration:.15,ease:"power2.out"},{y:p.y,duration:.2,ease:"bounce.out"}]},B*1.5+i*.07)});
+F("#t1",{scale:1.08},{scale:1,duration:.4,ease:"power3.out",transformOrigin:"0 50%"},0);
+S("#t1",{autoAlpha:0},B*3);
+// 2 um por batida
+const cor=["#FFD95E","#FFB3D1","#A9E5C8","#FFC59B","#CDCBFD","#FFD95E"];S("#cont",{autoAlpha:1},B*3);
+cs.forEach((c,i)=>{const t=B*(3+i*2/3)-.007;S(cs,{autoAlpha:0},t);S("#bg",{backgroundColor:cor[i]},t);S("#ct",{textContent:String(i+1)},t);
+F(c,{autoAlpha:1,x:90,y:590,scale:.78,rotationY:i%2?-58:58,rotation:i%2?8:-8},{x:90,y:560,scale:1.0,rotationY:0,rotation:0,duration:.3,ease:"back.out(1.5)"},t);T(c,{scale:1.04,rotationY:i%2?7:-7,duration:B*2/3-.31,ease:"none"},t+.3);
+F("#cont",{scale:1.16},{scale:1,duration:.22,ease:"power3.out",transformOrigin:"0 50%"},t)});
+// 3 corta e marca
+const Z=B*7;S(cs,{autoAlpha:0},Z);S("#cont",{autoAlpha:0},Z);S("#me",{autoAlpha:1},Z);S("#bg",{backgroundColor:"#F3A77E"},Z);S("#marca",{autoAlpha:0},Z-.1);gsap.set("#marca",{autoAlpha:0});gsap.set("#dm",{scale:.86,y:30});gsap.set(["#t3a","#t3b","#t3c"],{autoAlpha:0});
+F("#massa",{scale:.96},{scale:1.03,duration:B*5,ease:"none"},Z);
+F("#fl",{y:-120,x:0,scale:1.12,rotationY:0},{rotationY:180,duration:.5,ease:"power2.inOut"},Z+.02);
+F("#sombra",{x:90,y:120,scale:1.1,autoAlpha:.22},{x:14,y:20,scale:1,autoAlpha:.42,duration:.5,ease:"power2.in"},Z+.12);
+T("#fl",{y:0,scale:.985,duration:.17,ease:"power3.in"},Z+.5);T("#massa",{scaleY:.985,duration:.08,yoyo:true,repeat:1},Z+.66);
+F("#t3a",{autoAlpha:0,scale:1.2},{autoAlpha:1,scale:1,duration:.18,ease:"power3.out",transformOrigin:"0 50%"},Z+.64);
+S("#marca",{autoAlpha:1},Z+.75);T("#fl",{y:-60,scale:1.08,duration:.26,ease:"power2.out"},Z+1.1);T("#fl",{x:1150,y:-420,rotation:24,duration:.42,ease:"power2.in"},Z+1.34);
+T("#sombra",{x:90,y:110,duration:.26},Z+1.1);T("#sombra",{x:1250,y:-250,autoAlpha:0,duration:.42,ease:"power2.in"},Z+1.34);
+F("#t3b",{autoAlpha:0,scale:1.2},{autoAlpha:1,scale:1,duration:.18,ease:"power3.out",transformOrigin:"0 50%"},Z+1.28);F("#t3c",{autoAlpha:0,scale:1.2},{autoAlpha:1,scale:1,duration:.18,ease:"power3.out",transformOrigin:"0 50%"},Z+1.74);
+T("#massa",{autoAlpha:0,scale:1.12,duration:.3,ease:"power2.in"},Z+2.3);T("#marca",{scale:1.12,y:-26,duration:.5,ease:"back.out(1.8)"},Z+2.35);T("#marca",{rotation:4,duration:.9,ease:"sine.inOut"},Z+2.85);
+// 4 materiais
+const Q=B*12;S("#me",{autoAlpha:0},Q);[[0,"#b1","#m1","#FFD95E"],[.96,"#b2","#m2","#FF9DC4"],[2.16,"#b3","#m3","#FFF0C9"]].forEach(([d,b,m,c],i)=>{const t=Q+d;S([".bb",".tm"],{autoAlpha:0},t);S("#bg",{backgroundColor:c},t);
+F(b,{autoAlpha:1,scale:.8,rotation:i%2?14:-14},{scale:1,rotation:i%2?-3:3,duration:.34,ease:"back.out(1.9)"},t);F(m,{autoAlpha:1,x:-46},{x:0,duration:.24,ease:"power3.out"},t)});
+// 5 medida
+const V=B*17;S([".bb",".tm"],{autoAlpha:0},V);S("#bg",{backgroundColor:"#CDCBFD"},V);S("#qd",{autoAlpha:1},V);
+F("#c1",{autoAlpha:1,x:110,y:640,scale:.9,rotationY:-40,rotation:0},{x:110,y:660,scale:.75,rotationY:0,duration:.45,ease:"power3.out"},V);T("#c1",{rotationY:8,duration:1.9,ease:"sine.inOut"},V+.5);
+gsap.set(["#qx","#qy"],{strokeDasharray:"1 1",strokeDashoffset:1,opacity:0});[["#qx",.5],["#qy",1.1]].forEach(([k,d])=>{S(k,{opacity:1},V+d);T(k,{strokeDashoffset:0,duration:.4,ease:"power2.out"},V+d)});
+F("#n1",{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.26,ease:"power3.out"},V+.55);F("#n2",{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.26,ease:"power3.out"},V+.95);
+// 6 fecho
+const K=B*21;S(["#qd",".n"],{autoAlpha:0},K);S("#bg",{backgroundColor:"#FFD95E"},K);
+cs.forEach((c,i)=>{const p=pos(i,.37,920,308,385);F(c,{autoAlpha:1,x:90,y:650,scale:.2,rotationY:0,rotation:(i%2?40:-40)},{...p,rotation:0,duration:.5,ease:"back.out(1.5)"},K+i*.03);T(c,{keyframes:[{y:p.y-26,duration:.15,ease:"power2.out"},{y:p.y,duration:.2,ease:"bounce.out"}]},K+B*3+i*.06)});
+gsap.set("#t6 span",{autoAlpha:0});S("#t6",{autoAlpha:1},K);F("#btn",{autoAlpha:0,scale:.7},{autoAlpha:1,scale:1,duration:.3,ease:"back.out(1.8)"},K+.1);document.querySelectorAll("#t6 span").forEach((s,i)=>F(s,{autoAlpha:0,y:46},{autoAlpha:1,y:0,duration:.24,ease:"power3.out"},K+.02+i*.12));
+T("#btn",{keyframes:[{scale:1.06,duration:.18},{scale:1,duration:.2}]},K+B*4);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>

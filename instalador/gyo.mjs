@@ -7,7 +7,7 @@ import readline from 'node:readline/promises';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { WIN, MAC, CASA, FV, SKILLS, ESTADO, existe, lerJson, gravarJson, rodar, python, ligar, guardar, ligarSkills } from './lib.mjs';
+import { WIN, MAC, CASA, FV, SKILLS, ESTADO, existe, lerJson, gravarJson, rodar, python, ligar, guardar, ligarSkills, repositorio, abrirPasta } from './lib.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.GYO_REPO || 'https://github.com/luander2017lu-code/gyo-edit.git';
@@ -62,18 +62,6 @@ async function baixar(url, destino, bytes, sha) {
   return true;
 }
 
-/** Repositório público na versão exata registrada em fontes.json. */
-function repositorio(f, destino) {
-  const git = (...a) => rodar('git', ['-C', destino, ...a], { tolerar: true });
-  if (!existe(path.join(destino, '.git'))) {
-    if (existe(destino)) guardar(destino);
-    fs.mkdirSync(path.dirname(destino), { recursive: true });
-    rodar('git', ['clone', '--quiet', '--no-checkout', f.repo, destino]);
-  } else if (git('rev-parse', 'HEAD').saida === f.versao && existe(path.join(destino, '.git', 'index'))) return;
-  if (!git('cat-file', '-e', f.versao).ok) rodar('git', ['-C', destino, 'fetch', '--quiet', 'origin']);
-  rodar('git', ['-C', destino, '-c', 'advice.detachedHead=false', '-c', 'core.longpaths=true', 'checkout', '--quiet', '--force', f.versao]);
-}
-
 /** Ambiente Python isolado. No Mac também cria Scripts/python.exe, para os mesmos caminhos valerem nos dois sistemas. */
 function ambiente(pasta, pacotes, teste) {
   const py = path.join(pasta, WIN ? 'Scripts/python.exe' : 'bin/python');
@@ -104,9 +92,13 @@ async function etapas(raiz) {
   });
   await etapa('Skills públicas', () => {
     const ruins = [];
-    for (const f of F.repositorios) { try { repositorio(f, path.join(repos, f.pasta)); } catch (e) { ruins.push(`${f.pasta} (${e.message})`); } }
-    if (ruins.length) throw new Error('não baixei: ' + ruins.join('; '));
-    return pyRodar(path.join(raiz, 'instalador', 'instalar_skills.py')).saida.split('\n')[0];
+    F.repositorios.forEach((f, i) => {
+      console.log(`   ${i + 1} de ${F.repositorios.length}: ${f.pasta}`);
+      try { repositorio(f, path.join(repos, f.pasta)); } catch (e) { ruins.push(`${f.pasta} (${e.message})`); }
+    });
+    const r = pyRodar(path.join(raiz, 'instalador', 'instalar_skills.py')).saida.split('\n')[0];   // instala as que baixaram, mesmo se alguma falhou
+    if (ruins.length) throw new Error(`${r} | não baixei: ${ruins.join('; ')}`);
+    return r;
   });
   await etapa('HyperFrames (montagem)', () => {
     if (rodar('hyperframes', ['--version'], { tolerar: true }).saida !== F.hyperframes) rodar('npm', ['install', '-g', `hyperframes@${F.hyperframes}`]);
@@ -157,7 +149,8 @@ async function etapas(raiz) {
   console.log('\n' + '-'.repeat(60));
   if (falhas.length) { console.log('Terminou com pendências (rode o mesmo comando de novo para tentar só o que faltou):\n- ' + falhas.join('\n- ')); process.exitCode = 1; }
   else console.log('Tudo pronto.');
-  console.log(`\nAbra esta pasta no Claude: ${raiz}\nNa primeira vez: aceite confiar na pasta e nos plugins, e digite /mcp para entrar na ElevenLabs.\nDepois escreva "oi": o Claude mostra como editar o primeiro vídeo. O mesmo guia está em COMECE-AQUI.md.`);
+  console.log(`\nO ambiente está nesta pasta (ela vai abrir agora):\n  ${raiz}\n\nNo seu editor (Antigravity, VS Code ou Claude Code): Arquivo > Abrir pasta > escolha exatamente essa pasta.\nA pasta onde você rodou o comando é outra e fica vazia: não use ela.\nNa primeira vez: aceite confiar na pasta e nos plugins, e digite /mcp para entrar na ElevenLabs.\nDepois escreva "oi": o Claude mostra como editar o primeiro vídeo. O mesmo guia está em COMECE-AQUI.md.`);
+  abrirPasta(raiz);
 }
 
 // ---------- comandos ----------
