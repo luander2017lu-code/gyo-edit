@@ -44,6 +44,14 @@ Para fazer vários de uma vez (só Shopee), envie o link da loja. O Claude desco
 
 A narração é feita no seu computador pelo VoiceStudio, que precisa estar instalado e aberto. Peça os ajustes normalmente: a cada retorno seu, o Claude aprende o seu gosto e usa no próximo. Para ver, pergunte "o que você já aprendeu sobre os meus vídeos de produto?".
 
+## Atualizar o ambiente
+
+O ambiente busca a versão nova sozinho ao abrir o Claude na pasta. Para atualizar na hora e completar o que faltar, digite:
+
+> /atualizar npx GYO EDIT
+
+Seus vídeos, clientes e preferências não são alterados.
+
 ## Aviso falado
 
 Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça:

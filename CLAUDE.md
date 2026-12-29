@@ -38,6 +38,7 @@ Esta pasta vem de um repositório **público**, usado por várias pessoas; ao ab
 - **Skills próprias** ficam em `skills/`; `~/.claude/skills/<nome>` é só um atalho para lá.
 - **"Envia a atualização":** só o dono do projeto consegue enviar. Para ele, mostre o que mudou e, com o ok do operador, rode `node instalador/gyo.mjs enviar "resumo" --sim`. Nunca envie sem ele pedir.
 - **"Como usar", "ajuda" ou dúvida sobre o ambiente:** mostre `COMECE-AQUI.md`. Quem usa pode não ser técnico: explique sem jargão e, se faltar informação no pedido, pergunte só o essencial.
+- **"/atualizar npx GYO EDIT" ou "atualiza o ambiente":** use a skill `atualizar`.
 - **Ferramenta faltando:** `node instalador/gyo.mjs atualizar`. Ferramenta pública nova entra em `instalador/fontes.json`, com a versão exata.
 - **Créditos pagos:** antes de gastar crédito da conta da pessoa (ElevenLabs ou outra), diga o que vai usar e espere o ok.
 

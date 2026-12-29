@@ -184,6 +184,7 @@ function instalar(destino) {
 
 function atualizar(raiz) {
   programas();
+  gravarJson(ESTADO, { ...lerJson(ESTADO), raiz });                // para o npx achar o ambiente de qualquer pasta, mesmo se parar no meio
   const r = rodar('git', ['-C', raiz, 'pull', '--ff-only'], { tolerar: true });
   console.log(r.ok ? 'A versão mais nova já está neste computador.' : `Não consegui buscar a versão nova (mudanças locais não enviadas ou sem acesso): ${r.erro.split('\n')[0]}\nSigo completando o que falta.`);
   continuar(raiz);
