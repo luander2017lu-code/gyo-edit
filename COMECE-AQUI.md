@@ -50,6 +50,14 @@ Para fazer vários de uma vez (só Shopee), envie o link da loja. O Claude desco
 
 A narração é feita no seu computador pelo VoiceStudio, que precisa estar instalado e aberto. Peça os ajustes normalmente: a cada retorno seu, o Claude aprende o seu gosto e usa no próximo. Para ver, pergunte "o que você já aprendeu sobre os meus vídeos de produto?".
 
+## Criar um roteiro do zero
+
+Para qualquer empresa, produto ou perfil pessoal, antes de gravar:
+
+> Use a gyo-narrativa e faça um roteiro de [30 segundos] para [produto ou assunto]. A conta é [loja ou perfil]. O objetivo é [vender, alcançar gente nova, gerar contato]. Eu tenho para mostrar: [produto, fotos, nada ainda].
+
+Você recebe três aberturas diferentes, o roteiro completo com fala, texto na tela e cenas, e os prompts de IA quando precisar. Para escolher o formato, pergunte "quais modelos de vídeo existem?": abre uma página com os 26 modelos desenhados.
+
 ## Atualizar o ambiente
 
 O ambiente busca a versão nova sozinho ao abrir o Claude na pasta. Para atualizar na hora e completar o que faltar, digite:
@@ -66,7 +74,7 @@ Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça
 
 ## Modelos prontos da GYO
 
-O ambiente tem modelos próprios, como o de vídeo de produto e o de pessoa falando com animação em 3D. O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado" ou "use o modelo de e-commerce".
+O ambiente tem modelos próprios, como o de vídeo de produto, o de pessoa falando com animação em 3D e o de roteiro. O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado", "use o modelo de e-commerce" ou "use a gyo-narrativa".
 
 ## O que acontece depois do pedido
 

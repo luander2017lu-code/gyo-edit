@@ -9,7 +9,7 @@ Para cada necessidade: busque → escolha o mínimo suficiente → **leia a skil
 |---|---|---|
 | Inventário e percepção | ffprobe/ffmpeg, faster-whisper local, MCP earshot, `maestro/ferramentas/job.py` | WhisperAI/Scribe/Descript enviam mídia: só com autorização |
 | Referências (estudar estilo) | `rea-video`, `reverse-any-video`, `style-sampling` | extrair princípios, não copiar estilo identificável |
-| Intenção, gancho e roteiro de corte | `creative-brief`, `short-form-video`, `shorts`, `content-strategy`, `marketing-psychology`, `copywriting`, `formatos` (repertório) | edição não reescreve fala; `formatos` sem 1+5 automático |
+| Intenção, gancho e roteiro de corte | `creative-brief`, `short-form-video`, `shorts`, `content-strategy`, `marketing-psychology`, `copywriting`, `formatos` (repertório); `gyo-narrativa` para roteiro do zero, com o "sim" da pessoa | edição não reescreve fala; `formatos` sem 1+5 automático |
 | Montagem e render | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `ffmpeg-skill`, `ffmpeg-usage`; Remotion se justificado | HyperFrames é o caminho mais testado aqui |
 | Texto, legenda, títulos | `caption-animation`, `kinetic-typography`, `lower-thirds`, `talking-head-b-roll`, `motion-broll` | legenda fiel à fala; safe area |
 | Motion e arte | `motion-art-direction`, `motion-design`, `animation-principles`, `shot-composition`, `color-motion`, `map-animation`, `chart-animation`, GSAP (`gsap-*`), `threejs-*`, `manim` | função antes de ornamento |
@@ -22,7 +22,6 @@ Para cada necessidade: busque → escolha o mínimo suficiente → **leia a skil
 | Agente | Quando chamar | Escrita |
 |---|---|---|
 | `gyo-analista` | muitos brutos, entrevista longa, dúvida de bastidor × pergunta | não escreve arquivos; devolve mapa |
-| `gyo-narrativa` | escolha de takes/ordem com várias opções reais | não escreve |
 | `gyo-arte` | tratamento visual com motion/legenda complexos | não escreve |
 | `gyo-audio` | mix difícil, trilha, voz com problema | não escreve |
 | `gyo-engenheiro` | tarefa técnica isolada (render pesado, conversão, diagnóstico) | só na pasta do job que receber |

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: marca-pessoal-empreendedor
+expected_outcome: |
+  Roteiro de 45 s para dono de negócio, com escolha justificada, 3 aberturas diferentes, sem caso inventado e com uma chamada só.

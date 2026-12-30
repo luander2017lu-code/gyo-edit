@@ -6,5 +6,9 @@ Consulta, não regra: o processo em vigor é `maestro/PROCESSO-VIDEO.md`.
 | `principios-universais.md` | o que vale para qualquer vídeo | sim |
 | `preferencias-operador.md` | gostos de quem usa este computador (crie quando a pessoa pedir) | não |
 | `correcoes.md` | retornos recebidos em cada vídeo (crie quando precisar) | não |
+| `metodo-abraham-arquivo-unico.md` | método Abraham: contraste, contradição e simbolismo, e as 3 engrenagens. **Base principal** de narrativa; se algo divergir, valem os prints dele | não |
+| `viral-retencao-narrativa-arquivo-unico.md` | pesquisa de gancho, retenção, psicologia e cinema em vídeo curto: técnicas T01 a T36, estruturas por duração e listas de conferência. Complemento forte | não |
+| `estudo-vyral.md` | como as skills da Vyral (MIT) organizam gancho, roteiro e crítica. Só referência de estrutura; cópia de estudo em `referências/vyral-content-skills/`, não ativa | não |
+| `roteiros-usados.json` | o que a skill `gyo-narrativa` já usou em cada conta (modelo, gancho, emoção, formato), para não repetir; nasce no primeiro roteiro | não |
 | `ecommerce/` | o que a skill `gyo-ecommerce` aprendeu com quem usa este computador e as vozes escolhidas | não |
 | `../clientes/<cliente>/FATOS.md` | fatos, marca e restrições de um cliente | não |

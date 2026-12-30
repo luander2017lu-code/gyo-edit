@@ -20,7 +20,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 | 15 | Medidas por plataforma | `video-delivery-specs` | sempre | conferir o arquivo final contra a plataforma do pedido |
 
 ## Como as etapas se encaixam
-- **Skills criadas por nós** (`gyo-ecommerce`, `gyo-falado`, de cliente ou de estilo) não fazem parte das etapas. Se uma parecer útil, perguntar antes de usar; sem um "sim" para aquele vídeo, seguir só este processo. Regra completa no `CLAUDE.md`.
+- **Skills criadas por nós** (`gyo-ecommerce`, `gyo-falado`, `gyo-narrativa`, de cliente ou de estilo) não fazem parte das etapas. Se uma parecer útil, perguntar antes de usar; sem um "sim" para aquele vídeo, seguir só este processo. Regra completa no `CLAUDE.md`.
 - **A ordem é essa.** Etapa que o vídeo não precisa é pulada. Se uma etapa depende de algo de outra mais à frente, só esse dado é adiantado: a transcrição pode sair antes do gancho quando o gancho vem da fala gravada; a narração sai antes da montagem quando é ela que dá o tempo; formato e resolução são definidos antes de montar.
 - **Paradas:** só as do OpenMontage, mais a pergunta sobre usar uma skill nossa, feita junto com a primeira delas quando der. As perguntas e aprovações próprias das outras skills entram junto nelas, sem criar paradas extras.
 - **Revisão de vídeo pronto:** refazer só as etapas afetadas pelo pedido, e sempre 14 e 15.
