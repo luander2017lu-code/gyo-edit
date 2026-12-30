@@ -27,4 +27,7 @@ Princípios que valem para qualquer vídeo.
 - **Gravação com ditado:** começar pela primeira fala de quem apresenta; a voz de quem dita não pode vazar.
 - **Resultado passado** (valorização, ganho): avaliar com a pessoa uma nota de que ele não garante resultado futuro.
 - **Número falado x itens mostrados (29/12/2026):** se a fala diz "5" e há 6 gravados, manter a fala e apresentar o excedente como bônus, avisando a pessoa. Nunca deixar a tela contradizer a voz.
+- **Motion limpo (30/12/2026, operador):** um gesto claro por cena; o título sai por completo antes do próximo entrar; nenhum objeto cruza texto ou logo; preferir a ilustração inteira a recorte colado em outro fundo; transições de 0,55 a 0,7 s, com aceleração e freio; margens laterais iguais. Rever quadro a quadro antes da primeira entrega.
+- **Narrativa (30/12/2026):** o começo promete e o fim cumpre do mesmo jeito; cena estranha só com motivo, ligada a uma emoção que cabe em uma palavra; algo em jogo aparece na tela, não só na fala; uma chamada só, depois da entrega. Base: `metodo-abraham-arquivo-unico.md` e `viral-retencao-narrativa-arquivo-unico.md`.
+- **Resultado de teste ou desafio (30/12/2026):** o roteiro prevê, a gravação decide. Nunca fingir.
 - **Palavra solta no começo ou no fim (29/12/2026):** só usar se a boca de alguém em cena confirmar quem falou.

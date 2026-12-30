@@ -31,7 +31,7 @@ Ele vai para a pasta `Documents/GYO EDIT`, do seu usuário, e instala o que falt
 O ambiente busca a versão nova sozinho ao abrir o Claude na pasta. Se ele avisar que faltam ferramentas, rode o comando de instalação de novo.
 
 ## O que fica só no seu computador
-Vídeos, referências, dados dos clientes e suas preferências. Nada disso é enviado a este repositório.
+Vídeos, referências, dados dos clientes, histórico de roteiros e suas preferências. Nada disso é enviado a este repositório.
 
 ## Se algo der errado
 - **Ver o que está funcionando:** `node instalador/gyo.mjs conferir`, dentro da pasta.
