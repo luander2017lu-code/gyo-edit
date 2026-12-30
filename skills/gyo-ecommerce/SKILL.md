@@ -1,9 +1,11 @@
 ---
 name: gyo-ecommerce
-description: GYO E-COMMERCE - cria vídeos verticais 9:16 de produto para Shopee, TikTok Shop, Mercado Livre e Reels a partir do link do anúncio, das fotos ou de filmagens - lê o anúncio, escolhe entre 3 estilos visuais (catálogo com contador, evolução por etapas, explicação animada), escreve gancho, roteiro e chamada com táticas de conversão, narra com o VoiceStudio no próprio computador (voz feminina ou masculina padrão), monta, confere e entrega. Também lê a loja inteira, descobre quais produtos ainda não têm vídeo e gera um bloco de até 5, um por produto. Aprende com cada ajuste, aprovação e resultado de quem usa. Use quando pedirem vídeo de produto, vídeo para Shopee, TikTok Shop ou Mercado Livre, "vídeo de e-commerce", "vídeo desse anúncio", mandarem link de produto ou da loja, "faz o bloco da loja", "gera os vídeos que faltam", ou pedirem ajuste, voz nova ou nova versão de um vídeo desses.
+description: PERGUNTE ANTES DE USAR, em cada vídeo; sem um "sim", siga maestro/PROCESSO-VIDEO.md. GYO E-COMMERCE - cria vídeos verticais 9:16 de produto para Shopee, TikTok Shop, Mercado Livre e Reels a partir do link do anúncio, das fotos ou de filmagens - lê o anúncio, escolhe entre 3 estilos visuais (catálogo com contador, evolução por etapas, explicação animada), escreve gancho, roteiro e chamada com táticas de conversão, narra com o VoiceStudio no próprio computador (voz feminina ou masculina padrão), monta, confere e entrega. Também lê a loja inteira, descobre quais produtos ainda não têm vídeo e gera um bloco de até 5, um por produto. Aprende com cada ajuste, aprovação e resultado de quem usa. Sugira quando pedirem vídeo de produto, vídeo para Shopee, TikTok Shop ou Mercado Livre, "vídeo de e-commerce", "vídeo desse anúncio", mandarem link de produto ou da loja, "faz o bloco da loja", "gera os vídeos que faltam", ou pedirem ajuste, voz nova ou nova versão de um vídeo desses.
 ---
 
 # GYO E-commerce
+
+> **Antes de continuar:** a pessoa autorizou esta skill neste vídeo ou a pediu pelo nome? Se não, pare aqui, pergunte e, sem um "sim", siga `maestro/PROCESSO-VIDEO.md`.
 
 Do link do produto ao vídeo pronto. Escreva sempre em português do Brasil, simples e curto.
 `$S` = pasta desta skill. Rode tudo da raiz do workspace. `python` no Windows, `python3` no Mac.

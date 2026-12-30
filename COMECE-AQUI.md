@@ -64,6 +64,10 @@ Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça
 
 > Me avise em voz alta quando os vídeos ficarem prontos. Fale: "Pronto, [seu nome]!".
 
+## Modelos prontos da GYO
+
+O ambiente tem modelos próprios, como o de vídeo de produto e o de pessoa falando com animação em 3D. O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado" ou "use o modelo de e-commerce".
+
 ## O que acontece depois do pedido
 
 1. O Claude assiste e transcreve o material.

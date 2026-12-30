@@ -1,9 +1,11 @@
 ---
 name: gyo-falado
-description: GYO FALADO - edita vídeo vertical 9:16 de uma ou duas pessoas falando (dica, lista, explicação, "qual a diferença", tendências) em estilo editorial, com legenda discreta, títulos grandes, cor igual à do vídeo já aprovado do cliente e motion graphics em 3D que explicam o que está sendo dito, na frente e atrás das pessoas. Traz modelo de montagem, cenas 3D prontas e ferramentas de transcrição, recorte, batida e conferência. Use quando pedirem para editar vídeo falado, vídeo de lista ("5 tendências", "3 erros"), vídeo de especialista ou de loja com alguém explicando, motion graphics em 3D sobre fala, ou "igual ao das estampas". Não use para vídeo de produto da Shopee ou TikTok Shop (gyo-ecommerce) nem para cobertura de evento.
+description: PERGUNTE ANTES DE USAR, em cada vídeo; sem um "sim", siga maestro/PROCESSO-VIDEO.md. GYO FALADO - edita vídeo vertical 9:16 de uma ou duas pessoas falando (dica, lista, explicação, "qual a diferença", tendências) em estilo editorial, com legenda discreta, títulos grandes, cor igual à do vídeo já aprovado do cliente e motion graphics em 3D que explicam o que está sendo dito, na frente e atrás das pessoas. Traz modelo de montagem, cenas 3D prontas e ferramentas de transcrição, recorte, batida e conferência. Sugira quando pedirem para editar vídeo falado, vídeo de lista ("5 tendências", "3 erros"), vídeo de especialista ou de loja com alguém explicando, motion graphics em 3D sobre fala, ou "igual ao das estampas". Não use para vídeo de produto da Shopee ou TikTok Shop (gyo-ecommerce) nem para cobertura de evento.
 ---
 
 # GYO Falado
+
+> **Antes de continuar:** a pessoa autorizou esta skill neste vídeo ou a pediu pelo nome? Se não, pare aqui, pergunte e, sem um "sim", siga `maestro/PROCESSO-VIDEO.md`.
 
 Complementa `maestro/PROCESSO-VIDEO.md`: a ordem das etapas e das skills continua a de lá. Aqui está **como** fazer cada uma ficar boa neste tipo de vídeo. Pedido na conversa vence; fatos, cor e preferências do cliente vêm de `clientes/<cliente>/FATOS.md`.
 `$S` = pasta desta skill. `$PY` = `~/ferramentas-video/whisperx/Scripts/python.exe`. Rodar da pasta do job.

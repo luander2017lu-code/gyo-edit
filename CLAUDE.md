@@ -21,8 +21,11 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 15. Medidas por plataforma: `video-delivery-specs`
 
 - **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
-- **Vídeo de produto (Shopee, TikTok Shop, Mercado Livre, link de anúncio):** use a skill `gyo-ecommerce` sem precisar pedir. Nela, a narração é do VoiceStudio local no lugar da etapa 11, e todo ajuste, aprovação ou resultado que a pessoa contar é registrado na memória da skill.
-- **Vídeo de pessoa falando (dica, lista, explicação):** siga o processo e leia também a skill `gyo-falado`, que traz o modelo de montagem, as cenas em 3D e os aprendizados.
+- **Skill criada por nós só entra com o "sim" da pessoa (operador, 29/12/2026).** O padrão é sempre o processo acima, do OpenMontage até a etapa 15. Vale para `gyo-ecommerce`, `gyo-falado`, skills de cliente, de estilo e as que forem criadas depois, mesmo que a descrição da skill diga para usar sozinha.
+  - Se uma delas parecer útil naquele vídeo, **pergunte antes de abrir e usar**, uma vez, em palavras simples: o que ela muda e a opção de seguir no processo padrão. Ex.: "Este vídeo combina com o modelo de pessoa falando com animação em 3D. Quer usar ou sigo no processo padrão?"
+  - "Não", dúvida ou falta de resposta sobre isso: processo padrão. O "sim" vale só para aquele vídeo ou bloco. Se a pessoa já pediu a skill pelo nome, não pergunte de novo.
+  - Sugestões possíveis: vídeo de produto ou link de anúncio → `gyo-ecommerce` (narração no VoiceStudio local no lugar da etapa 11; registra os ajustes na memória dela); pessoa falando, dica ou lista → `gyo-falado`.
+- **Não criar skill sem pedido (operador, 29/12/2026).** Só gerar uma skill quando a pessoa pedir uma skill. "Atualiza o conhecimento" ou "salva os aprendizados" é anotar nos arquivos que já existem (memória, `conhecimento/`, `clientes/`, processo), nunca criar skill.
 - `conhecimento/`, modelos, estilos aprovados, agentes `gyo-*` e skills de cliente ou do legado são consulta: entram quando o operador pedir naquele vídeo. O que ele pedir na conversa vence o processo.
 - `clientes/<cliente>/` é fonte de **fatos e marca**. Nunca leve dado de um cliente para outro.
 
