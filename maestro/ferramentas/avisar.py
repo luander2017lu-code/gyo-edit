@@ -2,7 +2,7 @@
 """Aviso falado no alto-falante quando um vídeo fica pronto. O entregar.py chama sozinho na entrega final.
   python maestro/ferramentas/avisar.py                    fala a frase configurada
   python maestro/ferramentas/avisar.py --frase "..."      fala outra frase (teste)
-Só funciona se existir conhecimento/aviso.json (fica só neste computador): {"frase": "Pronto!", "volume": 100, "vezes": 3}
+Só funciona se existir conhecimento/aviso.json (fica só neste computador): {"frase": "Pronto!", "volume": 100, "vezes": 1}
 Usa a saída de som ativa na hora: tira do mudo, sobe o volume, fala e devolve o volume de antes."""
 import argparse, json, os, shutil, subprocess, sys, tempfile, wave
 
@@ -85,7 +85,7 @@ def avisar():
     try:
         if not os.path.exists(CONFIG): return
         with open(CONFIG, encoding="utf-8") as f: c = json.load(f)
-        if c.get("ligado", True): print("AVISO FALADO:", falar(c["frase"], c.get("volume", 100), max(1, min(5, int(c.get("vezes", 3))))))
+        if c.get("ligado", True): print("AVISO FALADO:", falar(c["frase"], c.get("volume", 100), max(1, min(5, int(c.get("vezes", 1))))))
     except Exception as e: print("aviso falado não tocou:", str(e)[:200])
 
 

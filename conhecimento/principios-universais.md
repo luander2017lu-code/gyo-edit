@@ -26,3 +26,5 @@ Princípios que valem para qualquer vídeo.
 - **Gesto e fala que pedem imagem:** se a pessoa aponta para algo ou diz que vai mostrar, a imagem certa precisa aparecer naquele momento e daquele lado.
 - **Gravação com ditado:** começar pela primeira fala de quem apresenta; a voz de quem dita não pode vazar.
 - **Resultado passado** (valorização, ganho): avaliar com a pessoa uma nota de que ele não garante resultado futuro.
+- **Número falado x itens mostrados (29/12/2026):** se a fala diz "5" e há 6 gravados, manter a fala e apresentar o excedente como bônus, avisando a pessoa. Nunca deixar a tela contradizer a voz.
+- **Palavra solta no começo ou no fim (29/12/2026):** só usar se a boca de alguém em cena confirmar quem falou.

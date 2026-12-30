@@ -20,6 +20,7 @@ def ler(p, af="anull", ini=0, dur=None):
 
 rms = lambda x: np.sqrt((x ** 2).mean()); n = int(C["duracao"] * SR); V = np.zeros((n, 2), np.float32); X = V.copy()
 FALA = "highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3800:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2"
+if C.get("voz_natural"): FALA = "highpass=f=55"   # pessoa gravada de verdade: a voz fica como veio
 for t, p, *corte in C["voz"]:
     a = ler(p, FALA, corte[0] if corte else 0, corte[1] - corte[0] if corte else None); f = int(.012 * SR)
     a[:f] *= np.linspace(0, 1, f)[:, None]; a[-f:] *= np.linspace(1, 0, f)[:, None]; a *= 10 ** (-17 / 20) / rms(a[np.abs(a).max(1) > .02])

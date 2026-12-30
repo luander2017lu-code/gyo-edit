@@ -123,7 +123,8 @@ def juntar(p):
     if falta: sys.exit("Faltam frases: " + " | ".join(falta))
     m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=3); limpo = lambda s: re.sub(r"[^\w]", "", s.lower())
     k = int(.01 * SR); f = int(.006 * SR); pos = .06; saida = [np.zeros(int(pos * SR), np.float32)]; P, F = [], []
-    for arq, frase in A:
+    for nb, (arq, frase) in enumerate(A, 1):
+        esp = float((r.get("espera") or {}).get(str(nb), 0))   # silêncio de propósito depois do bloco (jogo, revelação)
         x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(arq), "-af", f"atempo={c.get('velocidade', 1)}", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
         e = np.sqrt((x[:len(x) // k * k].reshape(-1, k) ** 2).mean(1)); viva = e > np.percentile(e, 95) * .035; on = np.where(viva)[0]
         if not len(on): sys.exit(f"{arq.name} está muda; apague e grave de novo.")
@@ -148,7 +149,7 @@ def juntar(p):
         for z in nota: print("  pausa |", z)
         print(arq.name, f"{D:.2f}s", "| ouviu:", " ".join(h[0] for h in H), "| conferir:", conferir or "nada", flush=True)
         P += [[w, round(a + pos, 3), round(b + pos, 3)] for w, (a, b) in zip(R, T)]; F.append([round(pos, 3), round(pos + D, 3)])
-        saida += [y, np.zeros(int(RESPIRO * SR), np.float32)]; pos += D + RESPIRO
+        saida += [y, np.zeros(int((RESPIRO + esp) * SR), np.float32)]; pos += D + RESPIRO + esp
     z = np.concatenate(saida); w = p.parent / "narracao.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(w)], input=z.astype(np.float32).tobytes(), check=True)
     (p.parent / "tempos.json").write_text(json.dumps(dict(duracao=round(len(z) / SR, 3), frases=F, palavras=P), ensure_ascii=False), encoding="utf-8")

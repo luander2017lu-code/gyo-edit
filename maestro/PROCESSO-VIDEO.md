@@ -47,7 +47,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 | Narração | `elevenlabs:text-to-speech` | voz local Kokoro (precisa instalar) | | parar e avisar |
 | **Música** | faixa do Mixkit (12 já baixadas em `biblioteca/musica/mixkit/`, ou nova do site) | Openverse, só CC0 (`openverse-sfx`) | música da ElevenLabs, se sobrar crédito depois da narração | |
 | **Efeitos** | `biblioteca/sfx/` (local, CC0) | `openverse-sfx` | `earshot` | efeitos da ElevenLabs |
-| **Imagem** | Openverse (CC0 e domínio público) | Wikimedia, com licença comercial | quadro do material do cliente | arte feita em HTML |
+| **Imagem** | Openverse (CC0 e domínio público) | Wikimedia e Cleveland Museum of Art, com licença comercial | quadro do material do cliente | arte feita em HTML |
 | Ritmo com a música | `beat-sync-editing` | `sound-effects` (grade de batida) | | |
 | Análise do áudio | `earshot` | FFmpeg (volume e pico) + transcrição do áudio final | | |
 | Medidas por plataforma | `video-delivery-specs` | `check.py` da `ffmpeg-skill` | | |
@@ -58,3 +58,11 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 - Licença: preferir CC0 ou Mixkit (redes e anúncio online; a música Mixkit não vale para TV e rádio). CC BY só com o crédito no texto do post. Nunca NC ou ND.
 - Gratuito que exige criar conta, instalar programa, comprar crédito ou enviar material do cliente para fora: aí sim perguntar.
 - No Openverse, não usar User-Agent de navegador (devolve 403). Se uma skill do HyperFrames mandar buscar mídia pela `media-use`, usar a etapa 12 daqui.
+
+## Aprendizados que valem para todo vídeo (29/12/2026)
+- **Vídeo falado:** ler a skill `gyo-falado` junto com este processo.
+- **Voz de quem filma nunca entra**, nem uma palavra solta no fim.
+- **Legenda sai do áudio já cortado**, e a transcrição do vídeo final confirma.
+- **Motion explica a frase**, na palavra em que ela é dita. Em 3D quando pedirem.
+- **Antes de entregar, ampliar** bordas de recorte, mãos e pontas dos objetos que se mexem.
+- **Correção pequena:** comparar com a versão anterior e confirmar que só mudou o pedido.

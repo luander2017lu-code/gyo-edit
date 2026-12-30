@@ -32,6 +32,12 @@ O Claude estuda o ritmo, a legenda e os efeitos da referência e aplica a ideia 
 
 Não sabe que estilo pedir? Escreva: "me sugira três caminhos para este vídeo antes de editar".
 
+## Vídeo de alguém falando, com animação em 3D
+
+Para dicas, listas e explicações. Coloque a gravação em `vídeos-brutos/<cliente>/` e envie:
+
+> Edite o vídeo [nome do arquivo] do cliente [cliente]. Quero legenda discreta, títulos grandes e motion graphics em 3D explicando cada ponto. Use a mesma cor do vídeo [nome de um vídeo já aprovado].
+
 ## Vídeo de produto para loja (Shopee, TikTok Shop, Mercado Livre)
 
 Envie o link do anúncio. Se tiver fotos ou gravações do produto, coloque em `vídeos-brutos/<loja>/`.

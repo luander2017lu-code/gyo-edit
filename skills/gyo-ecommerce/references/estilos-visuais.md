@@ -51,6 +51,13 @@ Para tamanhos, modelos ou dúvida de uso. Exemplo pronto e aprovado: [explicacao
 - Legenda de uma linha com a palavra falada destacada, ou uma palavra por vez.
 - Selo "Imagem ilustrativa" onde for animação.
 
+## Formatos extras
+Entram só como variação. A primeira escolha continua sendo explicação animada ou evolução por etapas, os dois mais bem avaliados.
+
+**O objeto fala** (aprovado como variação) · exemplo: [objeto-fala.py](../assets/exemplos/objeto-fala.py). O objeto que sofre o problema conta a história em primeira pessoa: "Oi, eu sou o seu celular. E toda noite você me perde..." → o produto chega → alívio → aviso honesto → cores → chamada dita por ele. Rosto simples (olhos que piscam e boca) só no objeto que não é o produto; texto em balão de fala; expressão muda de triste para feliz.
+
+**Jogo da pausa** (não usar na Shopee: avaliado como fraco para conversão lá; em outra rede, só se a pessoa pedir) · exemplo: [jogo-da-pausa.py](../assets/exemplos/jogo-da-pausa.py). Para kit: "Pausa o vídeo, e o que parar na tela é o primeiro que você vai fazer!" → 2,5 s de roleta → "qual saiu pra você?" → o kit → como usa → chamada. Fundo e moldura fixos, só a peça troca, no máximo 6 vezes por segundo. O silêncio da roleta entra no roteiro.json: `"espera": {"1": 2.6}` (segundos depois do bloco 1).
+
 ## Produto sempre realista
 - Usar a foto ou a filmagem real, recortada e limpa. Movimento leve por cima: aproximar, girar pouco, sombra, encaixe.
 - Não redesenhar nem modelar o produto em 3D digital: isso já foi reprovado. Animação é para fundo, texto, medida e cenário.

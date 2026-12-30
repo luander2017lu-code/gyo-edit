@@ -22,6 +22,7 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 
 - **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
 - **Vídeo de produto (Shopee, TikTok Shop, Mercado Livre, link de anúncio):** use a skill `gyo-ecommerce` sem precisar pedir. Nela, a narração é do VoiceStudio local no lugar da etapa 11, e todo ajuste, aprovação ou resultado que a pessoa contar é registrado na memória da skill.
+- **Vídeo de pessoa falando (dica, lista, explicação):** siga o processo e leia também a skill `gyo-falado`, que traz o modelo de montagem, as cenas em 3D e os aprendizados.
 - `conhecimento/`, modelos, estilos aprovados, agentes `gyo-*` e skills de cliente ou do legado são consulta: entram quando o operador pedir naquele vídeo. O que ele pedir na conversa vence o processo.
 - `clientes/<cliente>/` é fonte de **fatos e marca**. Nunca leve dado de um cliente para outro.
 
