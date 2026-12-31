@@ -8,6 +8,7 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { WIN, MAC, CASA, FV, SKILLS, ESTADO, existe, lerJson, gravarJson, rodar, python, ligar, guardar, ligarSkills, repositorio, abrirPasta } from './lib.mjs';
+import * as cofre from './cofre.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.GYO_REPO || 'https://github.com/luander2017lu-code/gyo-edit.git';
@@ -18,6 +19,7 @@ const AJUDA = `GYO EDIT
   gyo-edit [pasta]        instala, ou atualiza se já estiver instalado (padrão: ${path.join(CASA, 'Documents', 'GYO EDIT')})
   gyo-edit atualizar      busca a versão nova e completa o que faltar
   gyo-edit enviar "texto" envia as suas melhorias para todos
+  gyo-edit cofre          traz ou guarda os seus dados particulares (projeto privado na sua conta do GitHub)
   gyo-edit conferir       mostra o que está funcionando neste computador`;
 
 async function etapa(nome, fn) {
@@ -166,7 +168,13 @@ function continuar(raiz) {
   process.exitCode = rodar(process.execPath, [path.join(raiz, 'instalador', 'gyo.mjs'), '_etapas', raiz], { mostrar: true, tolerar: true }).ok ? 0 : 1;
 }
 
-function instalar(destino) {
+async function cuidarDoCofre(raiz, fn = cofre.sincronizar) {
+  console.log('\n• Cofre particular');
+  try { console.log('   ' + await fn(raiz)); }
+  catch (e) { console.log('   NÃO CONCLUÍDO: ' + e.message); process.exitCode = 1; }
+}
+
+async function instalar(destino) {
   programas();
   if (existe(destino) && fs.readdirSync(destino).length) {
     console.log(`A pasta já existe e não está vazia: ${destino}\nNão mexi nela. Rode de novo indicando outra pasta entre aspas, por exemplo: "${destino} 2"`);
@@ -180,14 +188,20 @@ function instalar(destino) {
   }
   gravarJson(ESTADO, { ...lerJson(ESTADO), raiz: destino, fontes: 'incompleto' });     // se parar no meio, o próximo comando continua daqui
   continuar(destino);
+  if (!process.stdin.isTTY) return console.log('\nSe você tem um cofre particular, rode nesta pasta: node instalador/gyo.mjs cofre');
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const r = await rl.question('\nVocê já tem um cofre particular do GYO EDIT na sua conta do GitHub? Se não sabe o que é, responda n. (s/n) ');
+  rl.close();
+  if (/^s/i.test(r)) await cuidarDoCofre(destino, cofre.conectar);
 }
 
-function atualizar(raiz) {
+async function atualizar(raiz) {
   programas();
   gravarJson(ESTADO, { ...lerJson(ESTADO), raiz });                // para o npx achar o ambiente de qualquer pasta, mesmo se parar no meio
   const r = rodar('git', ['-C', raiz, 'pull', '--ff-only'], { tolerar: true });
   console.log(r.ok ? 'A versão mais nova já está neste computador.' : `Não consegui buscar a versão nova (mudanças locais não enviadas ou sem acesso): ${r.erro.split('\n')[0]}\nSigo completando o que falta.`);
   continuar(raiz);
+  if (cofre.temCofre(raiz)) await cuidarDoCofre(raiz);
 }
 
 async function enviar(raiz, texto) {
@@ -236,7 +250,11 @@ const raiz = pastaInstalada();
 const precisa = () => { if (!raiz) { console.log('O ambiente ainda não está instalado neste computador.'); process.exit(1); } return raiz; };
 if (comando === '_etapas') await etapas(path.resolve(args[0]));
 else if (['ajuda', '--help', '-h'].includes(comando)) console.log(AJUDA);
-else if (comando === 'enviar') await enviar(precisa(), args.filter(a => a !== '--sim').join(' '));
+else if (comando === 'enviar') {
+  await enviar(precisa(), args.filter(a => a !== '--sim').join(' '));
+  if (cofre.temCofre(raiz)) await cuidarDoCofre(raiz);
+}
+else if (comando === 'cofre') await cuidarDoCofre(precisa(), args[0] === 'criar' ? r => cofre.criar(r, args.slice(1)) : cofre.conectar);
 else if (comando === 'conferir') conferir(precisa());
-else if (comando === 'atualizar' || (!comando && raiz)) atualizar(precisa());
-else instalar(path.resolve(comando || path.join(CASA, 'Documents', 'GYO EDIT')));
+else if (comando === 'atualizar' || (!comando && raiz)) await atualizar(precisa());
+else await instalar(path.resolve(comando || path.join(CASA, 'Documents', 'GYO EDIT')));

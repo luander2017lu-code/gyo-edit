@@ -66,6 +66,17 @@ O ambiente busca a versão nova sozinho ao abrir o Claude na pasta. Para atualiz
 
 Seus vídeos, clientes e preferências não são alterados.
 
+## Levar os seus dados para outro computador (cofre)
+
+O cofre guarda os seus clientes, preferências e o que o Claude aprendeu com você em um projeto **privado** na sua conta do GitHub. Só abre quem entra nela. Este ambiente é público; o cofre não.
+
+- **Criar (uma vez):** peça "crie o meu cofre com os clientes [nomes]".
+- **Guardar as novidades:** peça "guarda no cofre". Faça isso antes de trocar de computador.
+- **Computador novo:** instale o Node.js e o Git, rode `npx github:luander2017lu-code/gyo-edit` e responda **s** quando perguntar do cofre. Entre no GitHub na janela que abrir.
+- **Já instalou e quer trazer depois:** peça "traz o meu cofre".
+
+Os vídeos não vão para o cofre, porque são pesados. Copie `vídeos-brutos`, `referências`, `exportação` e, se quiser reabrir trabalhos antigos, `processamento` para um HD ou nuvem.
+
 ## Aviso falado
 
 Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça:

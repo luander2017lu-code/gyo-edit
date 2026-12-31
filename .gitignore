@@ -14,6 +14,11 @@
 /conhecimento/roteiros-usados.json
 /conhecimento/ecommerce/
 /conhecimento/aviso.json
+# Cofre particular (vai só para o projeto privado da própria pessoa)
+/conhecimento/cofre.json
+/.cofre/
+/.cofre-memoria/
+/.cofre-antes/
 # Gerado em cada computador
 /maestro/preflight.json
 /maestro/catalogo.json

@@ -37,7 +37,8 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 `maestro/ferramentas/job.py` (novo/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior) · `preflight.py` · `avisar.py` (fala em voz alta quando o vídeo é entregue; só liga se a pessoa pedir). Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.
 
 ## Ambiente compartilhado (Windows e Mac)
-Esta pasta vem de um repositório **público**, usado por várias pessoas; ao abrir a sessão, ela se atualiza sozinha. Dados de clientes (`clientes/`), preferências e vídeos ficam só neste computador: nunca os coloque em outro arquivo do projeto.
+Esta pasta vem de um repositório **público**, usado por várias pessoas; ao abrir a sessão, ela se atualiza sozinha. Dados de clientes (`clientes/`), preferências e vídeos ficam só neste computador e, se a pessoa tiver, no **cofre** dela: nunca os coloque em outro arquivo do projeto.
+- **Cofre particular (operador, 31/12/2026):** projeto **privado** `gyo-edit-privado` na conta do GitHub da própria pessoa, com os clientes escolhidos em `conhecimento/cofre.json`, os aprendizados e a memória do Claude. Trazer ou guardar: `node instalador/gyo.mjs cofre`. `enviar` e `atualizar` também o sincronizam quando ele existe. Cliente novo só entra com o ok da pessoa (acrescentar o nome em `cofre.json`). Nunca tornar o cofre público. Vídeos não vão para ele.
 - **Caminhos:** `~` é a pasta do usuário e `<raiz do workspace>` é esta pasta. Nunca grave caminho fixo de um computador (`C:/Users/...`, `/Users/...`).
 - **Python:** `python` no Windows, `python3` no Mac. Os caminhos `.../Scripts/python.exe` das ferramentas valem nos dois (o instalador cria a ponte no Mac).
 - **Skills próprias** ficam em `skills/`; `~/.claude/skills/<nome>` é só um atalho para lá.

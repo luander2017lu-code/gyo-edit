@@ -27,6 +27,7 @@ Se o `npx` disser que o ambiente ainda não está instalado, explique e pergunte
 |---|---|
 | "A versão mais nova já está neste computador" e "Tudo pronto." | deu certo |
 | "Não consegui buscar a versão nova" | ver a internet; se houver mudança local (`git status --short` na pasta do ambiente), listar os arquivos e perguntar o que fazer |
+| "Cofre particular" com "NÃO CONCLUÍDO" | o ambiente atualizou, o cofre da pessoa não; dizer o motivo que apareceu. Nada se perde |
 | "Terminou com pendências" | rodar o mesmo comando mais uma vez; se repetir, dizer em português simples o que faltou |
 
 Nunca apagar, desfazer nem sobrescrever mudança local para a atualização passar, e nunca rodar `enviar` aqui: isso publica para todos.
