@@ -7,13 +7,15 @@ Rode sempre a partir da raiz `<raiz do workspace>`. Estado atual: `python maestr
 | Comando | Para quê |
 |---|---|
 | `python maestro/ferramentas/job.py novo --cliente "X" --entrada "<arq/pasta>" --pedido "..."` | abre o job: pasta única em `processamento/`, manifesto com hash e parâmetros de cada bruto |
+| `job.py novo --cliente "X" --do-zero --pedido "..."` | abre vídeo sem gravação; a primeira etapa é a `gyo-narrativa` |
+| `job.py etapa <job> <0-15> --skill x --uso "..."` (ou `--reserva x --motivo`, ou `--nao-cabe --motivo`) / `job.py etapas <job>` | registra e mostra as etapas do processo; sem todas respondidas, o `entregar.py` não entrega |
 | `job.py estado <job> <estado> --nota "..."` | diagnostico → planejado → montagem → render → qa → entregue (ou bloqueado). Voltar de qa para montagem conta ciclo; >2 bloqueia |
 | `job.py falha <job> --etapa render --erro "..."` | registra falha; 3ª falha na mesma etapa bloqueia o job |
 | `job.py registrar <job> --tipo skill\|agente\|ferramenta\|mcp --nome x --uso "..."` | registra o recurso realmente usado |
 | `job.py registrar <job> --tipo ativo --nome x --licenca "CC0" --origem "url/arquivo"` | registra música, efeito, imagem, fonte; sem licença = QA bloqueia |
 | `job.py verificar <job>` / `job.py retomar <job>` / `job.py listar` | brutos intactos? / onde parou / jobs |
 | `python maestro/ferramentas/qa.py <render> --job <job> --largura 1080 --altura 1920 --fps 30 --duracao-min 20 --duracao-max 60 --folha [--caixas caixas.json] [--revisao revisao.json]` | QA técnico: decodificação, trilhas, resolução, fps, duração, vídeo×áudio, tela preta, silêncio, LUFS, pico, licenças, caixas de texto declaradas; itens editoriais ficam "não verificado" até haver `revisao.json` |
-| `python maestro/ferramentas/entregar.py <job> <render> --nome <nome>` | entrega em `exportação/<cliente>/<nome>_vNN.ext` substituindo a última versão do mesmo vídeo (`--nova-versao` mantém a anterior); exige QA sem bloqueio do mesmo arquivo (hash); `--previa` entrega como `_PREVIA_vNN` |
+| `python maestro/ferramentas/entregar.py <job> <render> --nome <nome>` | entrega em `exportação/<cliente>/<nome>_vNN.ext` substituindo a última versão do mesmo vídeo (`--nova-versao` mantém a anterior); exige QA sem bloqueio do mesmo arquivo (hash) e as etapas do processo respondidas; `--previa` entrega como `_PREVIA_vNN` |
 | `python maestro/ferramentas/catalogo.py [--buscar "necessidade"]` | catálogo de skills/agentes/MCPs/executáveis; busca candidatos (PT→EN) |
 
 `revisao.json` (itens: `sentido_fala`, `legenda_fiel`, `ortografia_ptbr`, `safe_area_visual`, `continuidade`, `identidade_marca`, `dados_confirmados`, `briefing`): `[{"id":"legenda_fiel","estado":"passou","evidencia":"legendas conferidas com a transcrição final, 0 divergências"}]`.

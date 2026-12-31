@@ -52,9 +52,9 @@ A narração é feita no seu computador pelo VoiceStudio, que precisa estar inst
 
 ## Criar um roteiro do zero
 
-Para qualquer empresa, produto ou perfil pessoal, antes de gravar:
+Para qualquer empresa, produto ou perfil pessoal, antes de gravar. A skill de roteiro da GYO (`gyo-narrativa`) entra sozinha:
 
-> Use a gyo-narrativa e faça um roteiro de [30 segundos] para [produto ou assunto]. A conta é [loja ou perfil]. O objetivo é [vender, alcançar gente nova, gerar contato]. Eu tenho para mostrar: [produto, fotos, nada ainda].
+> Faça um roteiro de [30 segundos] para [produto ou assunto]. A conta é [loja ou perfil]. O objetivo é [vender, alcançar gente nova, gerar contato]. Eu tenho para mostrar: [produto, fotos, nada ainda].
 
 Você recebe três aberturas diferentes, o roteiro completo com fala, texto na tela e cenas, e os prompts de IA quando precisar. Para escolher o formato, pergunte "quais modelos de vídeo existem?": abre uma página com os 26 modelos desenhados.
 
@@ -85,9 +85,11 @@ Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça
 
 ## Modelos prontos da GYO
 
-O ambiente tem modelos próprios, como o de vídeo de produto, o de pessoa falando com animação em 3D e o de roteiro. O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado", "use o modelo de e-commerce" ou "use a gyo-narrativa".
+O ambiente tem modelos próprios, como o de vídeo de produto e o de pessoa falando com animação em 3D. O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado" ou "use o modelo de e-commerce".
 
 ## O que acontece depois do pedido
+
+Todo vídeo segue o mesmo processo, na mesma ordem. Do zero, começa pelo roteiro (`gyo-narrativa`); já gravado, começa pela direção (`openmontage`). Depois vêm corte, montagem, legendas, motion, B-roll, som e conferência, usando todas as ferramentas que servirem ao seu vídeo. Você não precisa pedir nenhuma pelo nome.
 
 1. O Claude assiste e transcreve o material.
 2. Ele apresenta um plano e pode pedir a sua aprovação. Leia com calma: mudar o plano é mais rápido que refazer o vídeo.

@@ -1,13 +1,13 @@
 ---
 name: gyo-narrativa
-description: PERGUNTE ANTES DE USAR, se a pessoa não pediu pelo nome. GYO NARRATIVA - cria do zero o roteiro completo de vídeo curto para qualquer empresa, produto, serviço ou marca pessoal. Parte de contraste, contradição e simbolismo com motivo, escolhe sozinha entre 26 modelos de vídeo (antes/depois, teste extremo, unboxing, review, cena estranha, sketch, tutorial, frase-tese, série, carona e outros), explica a escolha e entrega 3 aberturas com mecanismos diferentes, roteiro com fala, texto na tela, direção cena a cena e prompts de IA, sem repetir o que já foi usado para aquele cliente. Sugira quando pedirem roteiro, gancho, ideia de vídeo, narrativa, "como começo esse vídeo", "faz um viral", melhorar ou criticar um roteiro, ou o cardápio de modelos. Não use para escolher e ordenar takes já gravados (isso é do processo padrão) nem para montar, legendar ou renderizar vídeo.
+description: PRIMEIRA SKILL de todo vídeo do zero e de todo pedido de roteiro; entra sozinha, sem pedir autorização. GYO NARRATIVA - cria do zero o roteiro completo de vídeo curto para qualquer empresa, produto, serviço ou marca pessoal. Parte de contraste, contradição e simbolismo com motivo, escolhe sozinha entre 26 modelos de vídeo (antes/depois, teste extremo, unboxing, review, cena estranha, sketch, tutorial, frase-tese, série, carona e outros), explica a escolha e entrega 3 aberturas com mecanismos diferentes, roteiro com fala, texto na tela, direção cena a cena e prompts de IA, sem repetir o que já foi usado para aquele cliente. Use quando pedirem um vídeo sem gravação nem roteiro, roteiro, gancho, ideia de vídeo, narrativa, "como começo esse vídeo", "faz um viral", melhorar ou criticar um roteiro, ou o cardápio de modelos. Não use para escolher e ordenar takes já gravados (isso é do processo padrão) nem para montar, legendar ou renderizar vídeo.
 ---
 
 # GYO Narrativa
 
-> **Antes de continuar:** a pessoa pediu esta skill pelo nome ou autorizou o uso neste vídeo? Se não, pergunte uma vez, em palavras simples. Sem um "sim", siga `maestro/PROCESSO-VIDEO.md`.
+> **Etapa 0 do processo (operador, 31/12/2026).** Entra sozinha em todo vídeo do zero e em todo pedido de roteiro, antes do OpenMontage. Não entra em vídeo já gravado, a não ser que peçam roteiro, nem reescreve roteiro pronto da pessoa sem ela pedir.
 
-Transforma um pedido em roteiro pronto para gravar ou gerar. Entra no lugar das etapas 3 e 4 do processo (gancho e textos); a montagem continua sendo a do processo. Pedido na conversa vence tudo o que está aqui.
+Transforma um pedido em roteiro pronto para gravar ou gerar. Se o pedido é o vídeo, e não só o roteiro, entregue o roteiro e siga para a etapa 1 do `maestro/PROCESSO-VIDEO.md` até a 15; as etapas 3 e 4 ajustam ritmo e textos sem reescrever. Registre com `job.py etapa <job> 0 --skill gyo-narrativa --uso "..."`. Pedido na conversa vence tudo o que está aqui.
 `$S` = pasta desta skill. No Mac, `python3` no lugar de `python`.
 
 **A ideia que governa tudo:** o vídeo é um contrato. O começo promete, o meio paga em parcelas, o fim cumpre. E estranheza só entra com motivo: ela precisa apontar para uma emoção que a pessoa já reconhece.
@@ -18,7 +18,7 @@ Transforma um pedido em roteiro pronto para gravar ou gerar. Entra no lugar das 
 | Roteiro, ideia de vídeo, "faz um viral para X" | Caminho completo, abaixo |
 | "Só ganchos" | Passos 1 a 4; entregar as 3 aberturas e oferecer o roteiro |
 | Um modelo ou gancho pelo nome ("quero teste extremo", "abre com contradição") | Obedecer, sem comparar com outros. Do arquivo de modelos, ler só o cardápio e a ficha dele. Se houver um risco real, dizer em uma linha, dar uma troca possível e fazer. "Com contradição" ou "com contraste" soltos no pedido falam do conceito; só "abre com" ou "gancho de" fixa o mecanismo |
-| "Quais modelos existem?", "mostra o modelo X" | Responder na hora, sem pedir o "sim" (ver o cardápio não é usar a skill em um vídeo). Seguir "Mostrar o cardápio", abaixo |
+| "Quais modelos existem?", "mostra o modelo X" | Responder na hora. Seguir "Mostrar o cardápio", abaixo |
 | "Melhora" ou "critica esse roteiro" | Passo 6 sobre o texto da pessoa, sem escolher modelo nem registrar: apontar o segundo, citar a frase e reescrever. Manter a voz dela |
 | Vários vídeos de uma vez | Um modelo e um mecanismo diferentes por vídeo |
 

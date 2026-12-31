@@ -4,10 +4,12 @@
 Padrão (operador, 19/12/2026): SUBSTITUI a última versão do mesmo vídeo, mantendo o nome do arquivo. --nova-versao
 cria v(N+1) e mantém a anterior. Só a última versão do mesmo nome é trocada, e só depois de a cópia nova ser conferida;
 se a antiga não existir igual no render/ do job, ela é guardada antes em <job>/substituidas/. Regras: exige qa.json do MESMO arquivo (hash) sem bloqueios,
+e as etapas do processo respondidas (job.py etapas).
 --previa entrega como <nome>_PREVIA_vNN mesmo com falhas, marcado como não final."""
 import argparse, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import *
+import etapas
 
 
 def main(argv=None):
@@ -31,6 +33,12 @@ def main(argv=None):
                 raise ErroMaestro("sem qa.json deste arquivo exato; rode qa.py antes (ou use --previa)")
             if qa["bloqueantes"]:
                 raise ErroMaestro("QA com bloqueios: %s. Corrija ou entregue como --previa" % ", ".join(qa["bloqueantes"]))
+            if "etapas" in m:
+                falta = etapas.pendentes(m, r)
+                if falta:
+                    raise ErroMaestro("etapas do processo sem resposta: %s. Faça e registre com job.py etapa (ou entregue como --previa)" % "; ".join(falta))
+            else:
+                print("aviso: job anterior à regra das etapas; processo não conferido", flush=True)
         dest_dir = os.path.join(EXPORT, cliente)
         os.makedirs(dest_dir, exist_ok=True)
         if tem_link(dest_dir, EXPORT) or not dentro(dest_dir, EXPORT):

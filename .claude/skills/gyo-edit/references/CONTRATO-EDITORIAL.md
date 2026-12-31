@@ -15,7 +15,7 @@ Diarização não prova identidade. Rótulos de falantes são pistas; identifica
 ### C. Direção e seleção dinâmica
 Escrever `decisao.md` conciso: objetivo, hipótese narrativa, estilo escolhido a partir do material, alternativas descartadas, ritmo, estratégia de voz/legendas, recursos necessários, riscos e critérios de aceitação. Escolher entre estilos conforme necessidade; não obrigar motion, música, legenda cinética, B-roll, efeito ou CTA em todo vídeo. Em seguida selecionar recursos por relevância, qualidade, compatibilidade, custo, latência, confiabilidade e licença. Preferir conjunto mínimo suficiente. Registrar skills efetivamente lidas/invocadas, agentes realmente chamados, ferramentas utilizadas e resultados; distinguir intenção de execução. Replanejar se um recurso falhar. Não carregar instruções irrelevantes, não executar pipelines de plugins por hábito.
 
-Mapa inicial (candidatos, não etapas obrigatórias):
+Mapa inicial (histórico; as etapas obrigatórias estão em `maestro/PROCESSO-VIDEO.md`):
 - Percepção: FFmpeg/ffprobe, WhisperX, earshot; REA-Video/reverse-any-video para referências; `creative-brief`, `content-strategy`, `shorts` para intenção.
 - Narrativa: `short-form-video`, `marketing-psychology`, `copywriting` quando útil; edição não autoriza reescrever fala original. `formatos` como repertório, sem cinco variações automáticas.
 - Arte/motion: `motion-art-direction`, `motion-design`, `motion-broll`, `talking-head-b-roll`, `caption-animation`, `kinetic-typography`, `shot-composition`, `color-motion`, `hyperframes-registry`, GSAP/Three.js/Manim quando apropriado. `object-separation` se necessário. Evitar estética genérica ou excesso de elementos.

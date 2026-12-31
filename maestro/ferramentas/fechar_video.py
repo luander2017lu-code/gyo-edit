@@ -25,4 +25,4 @@ if "SEM BLOQUEIOS" not in r.stdout:
     sys.exit("QA bloqueou: não entrego")
 subprocess.run([sys.executable, os.path.join(raiz, "maestro", "ferramentas", "job.py"), "estado", os.path.basename(job), "qa", "--forcar", "--nota", "revisão padrão aprovado"], capture_output=True)
 e = subprocess.run([sys.executable, os.path.join(raiz, "maestro", "ferramentas", "entregar.py"), os.path.basename(job), render, "--nome", nome], capture_output=True, text=True)
-print((e.stdout + e.stderr).strip().splitlines()[-1])
+print((e.stdout + e.stderr).strip().splitlines()[-1]); sys.exit(e.returncode)

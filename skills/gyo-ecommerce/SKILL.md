@@ -44,6 +44,8 @@ A tabela é o ponto de partida; **quem decide é a conversão**. Escolher sozinh
 Como montar cada um: [references/estilos-visuais.md](references/estilos-visuais.md). Se a pessoa pedir outro visual, faça o que ela pediu e registre.
 
 ## 3. Escrever
+O roteiro começa na `gyo-narrativa`, que é a etapa 0 do processo e entra sozinha: ela dá o conceito, o modelo e a abertura. As regras aprendidas e os limites abaixo (tamanho, dúvidas do comprador, chamada) ajustam o resultado. Se a pessoa mandou o roteiro pronto, usar o dela.
+
 Ler [references/conversao.md](references/conversao.md) e definir, nesta ordem: 1 gancho, 1 estrutura, 3 ou 4 dúvidas do comprador para responder, 1 chamada.
 - 15 a 22 s; 4 ou 5 blocos de fala; uma ideia por frase; fala de conversa, não de locutor.
 - Cada frase precisa fazer sentido sozinha; ler em voz alta (na cabeça) antes de gravar.

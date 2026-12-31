@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """Sessões técnicas (jobs) do GYO EDIT.
   python maestro/ferramentas/job.py novo --cliente "Nome" --entrada "<arquivo ou pasta>" [--entrada ...] --pedido "..." [--slug x]
+  python maestro/ferramentas/job.py novo --cliente "Nome" --do-zero --pedido "..."     (vídeo sem gravação; --entrada é opcional, para fotos)
+  python maestro/ferramentas/job.py etapa <job-id> <0-15> --skill x --uso "o que ela mudou no vídeo"
+  python maestro/ferramentas/job.py etapa <job-id> <0-15> --reserva x --motivo "por que a principal não deu"     ("à mão" exige --tentadas a,b)
+  python maestro/ferramentas/job.py etapa <job-id> <0-15> --nao-cabe --motivo "..." [--pedido-da-pessoa]
+  python maestro/ferramentas/job.py etapas <job-id> [--herdar <job-anterior>]      (mostra as 16; sem todas respondidas, entregar.py não entrega)
   python maestro/ferramentas/job.py estado <job-id> <diagnostico|planejado|montagem|render|qa|entregue|bloqueado> [--nota "..."]
   python maestro/ferramentas/job.py falha <job-id> --etapa render --erro "..."     (conta ciclos de correção; passa de 2 = bloqueado)
   python maestro/ferramentas/job.py registrar <job-id> --tipo skill|agente|ferramenta|mcp|ativo --nome x [--uso "..."] [--licenca "..."] [--origem "..."]
@@ -11,6 +16,7 @@ Os brutos nunca são copiados nem alterados: o manifesto guarda caminho absoluto
 import argparse, os, secrets, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import *
+import etapas
 
 MIDIA = (".mov", ".mp4", ".m4v", ".mkv", ".avi", ".mts", ".mxf", ".webm", ".wav", ".mp3", ".m4a", ".aac", ".flac", ".jpg", ".jpeg", ".png", ".heic")
 SUBPASTAS = ["analise", "timeline", "render", "logs", "ativos"]
@@ -37,7 +43,9 @@ def expandir(entradas):
 
 def cmd_novo(a):
     nome_seguro(a.cliente, "cliente")
-    arqs = expandir(a.entrada)
+    if not a.entrada and not a.do_zero:
+        raise ErroMaestro("informe --entrada com o material gravado, ou --do-zero para um vídeo sem gravação")
+    arqs = expandir(a.entrada) if a.entrada else []
     os.makedirs(PROC, exist_ok=True)
     base = "%s-%s-%s" % (time.strftime("%Y%m%d-%H%M%S"), slug(a.cliente, 20), slug(a.slug or a.pedido or "job", 24))
     for _ in range(20):                                   # criação exclusiva: dois jobs nunca dividem a pasta
@@ -61,11 +69,12 @@ def cmd_novo(a):
         ent.append(item)
     m = {"versao_manifesto": 1, "job_id": job, "cliente": a.cliente, "pedido": a.pedido or "", "criado_em": agora(),
          "estado": "diagnostico", "historico": [{"em": agora(), "estado": "diagnostico", "nota": "job criado"}],
-         "entradas": ent, "perfil_entrega": {}, "restricoes": [], "recursos_usados": [], "ativos": [], "falhas": [],
+         "do_zero": bool(a.do_zero), "etapas": {}, "entradas": ent, "perfil_entrega": {}, "restricoes": [], "recursos_usados": [], "ativos": [], "falhas": [],
          "ciclos_correcao": 0, "saidas": []}
     gravar_json(os.path.join(p, "manifesto.json"), m)
     fora = [e["caminho"] for e in ent if not e["dentro_de_brutos"]]
     print("JOB", job); print("pasta:", p); print("entradas:", len(ent))
+    print("primeira etapa:", "0, gyo-narrativa (roteiro)" if a.do_zero else "1, openmontage (direção)", "| registre cada uma com: job.py etapa")
     if fora:
         print("aviso: %d entrada(s) fora de vídeos-brutos/ (só leitura, nada é copiado)" % len(fora))
     return job
@@ -109,6 +118,20 @@ def cmd_registrar(a):
     salvar_manifesto(a.job, m); print("registrado:", a.tipo, a.nome)
 
 
+def cmd_etapa(a):
+    m = manifesto(a.job)
+    x = etapas.registrar(m, a.numero, a.skill, a.reserva, a.nao_cabe, a.motivo, a.uso, a.pedido, a.tentadas)
+    salvar_manifesto(a.job, m); print("etapa", a.numero, etapas.ETAPAS[a.numero][0], "->", x["como"], x.get("skill", ""))
+
+
+def cmd_etapas(a):
+    m = manifesto(a.job)
+    if a.herdar:
+        print("etapas trazidas:", etapas.herdar(m, manifesto(a.herdar))); salvar_manifesto(a.job, m)
+    etapas.mostrar(m); f = etapas.pendentes(m)
+    print("faltam %d" % len(f) if f else "todas respondidas")
+
+
 def cmd_verificar(a):
     m = manifesto(a.job); ruins = []
     for e in m["entradas"]:
@@ -134,6 +157,8 @@ def cmd_retomar(a):
             print(" %-20s %s" % (s, "ok" if os.path.exists(q) else "falta"))
     if m["falhas"]:
         print("última falha:", m["falhas"][-1])
+    if "etapas" in m:
+        f = etapas.pendentes(m); print("etapas sem resposta:", "; ".join(f) if f else "nenhuma")
     print("próximo passo:", PROXIMO.get(m["estado"], "?"))
 
 
@@ -148,16 +173,19 @@ def cmd_listar(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
-    n = sp.add_parser("novo"); n.add_argument("--cliente", required=True); n.add_argument("--entrada", action="append", required=True); n.add_argument("--pedido", default=""); n.add_argument("--slug")
+    n = sp.add_parser("novo"); n.add_argument("--cliente", required=True); n.add_argument("--entrada", action="append"); n.add_argument("--do-zero", action="store_true", dest="do_zero"); n.add_argument("--pedido", default=""); n.add_argument("--slug")
     e = sp.add_parser("estado"); e.add_argument("job"); e.add_argument("estado"); e.add_argument("--nota"); e.add_argument("--forcar", action="store_true")
     f = sp.add_parser("falha"); f.add_argument("job"); f.add_argument("--etapa", required=True); f.add_argument("--erro", required=True)
     r = sp.add_parser("registrar"); r.add_argument("job"); r.add_argument("--tipo", required=True, choices=["skill", "agente", "ferramenta", "mcp", "ativo"]); r.add_argument("--nome", required=True); r.add_argument("--uso"); r.add_argument("--licenca"); r.add_argument("--origem")
+    t = sp.add_parser("etapa"); t.add_argument("job"); t.add_argument("numero", type=int); g = t.add_mutually_exclusive_group(required=True); g.add_argument("--skill"); g.add_argument("--reserva"); g.add_argument("--nao-cabe", action="store_true", dest="nao_cabe")
+    t.add_argument("--uso"); t.add_argument("--motivo"); t.add_argument("--tentadas"); t.add_argument("--pedido-da-pessoa", action="store_true", dest="pedido")
+    t = sp.add_parser("etapas"); t.add_argument("job"); t.add_argument("--herdar")
     for c in ("verificar", "retomar"):
         sp.add_parser(c).add_argument("job")
     sp.add_parser("listar")
     a = ap.parse_args(argv)
     try:
-        return {"novo": cmd_novo, "estado": cmd_estado, "falha": cmd_falha, "registrar": cmd_registrar, "verificar": cmd_verificar, "retomar": cmd_retomar, "listar": cmd_listar}[a.cmd](a)
+        return {"novo": cmd_novo, "estado": cmd_estado, "falha": cmd_falha, "registrar": cmd_registrar, "etapa": cmd_etapa, "etapas": cmd_etapas, "verificar": cmd_verificar, "retomar": cmd_retomar, "listar": cmd_listar}[a.cmd](a)
     except ErroMaestro as e:
         print("ERRO:", e, file=sys.stderr); return 2
 

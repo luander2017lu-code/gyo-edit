@@ -2,8 +2,9 @@
 
 Ambiente editorial autônomo da GYO. **Responda e escreva sempre em português do Brasil.** Relatórios curtos, sem jargão, com caminho do arquivo e o que falta.
 
-## Processo de vídeo (obrigatório e automático; definido pelo operador em 19/12/2026)
-Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o operador precisar digitar barra ou citar skill**. Antes de começar, leia `maestro/PROCESSO-VIDEO.md` (quando cada etapa entra e como rodar) e, em cada etapa, leia a skill indicada:
+## Processo de vídeo (obrigatório e automático para todos que usam o GYO EDIT; operador, 19/12 e 31/12/2026)
+Qualquer pedido de criar, editar ou revisar vídeo, de qualquer pessoa e em qualquer computador, segue este caminho **nesta ordem**, sem ela precisar digitar barra ou citar skill. Antes de começar, leia `maestro/PROCESSO-VIDEO.md` (quando cada etapa entra e como rodar) e, em cada etapa, leia a skill indicada:
+0. Roteiro e direção criativa: `gyo-narrativa` (todo vídeo do zero e todo pedido de roteiro; é sempre a primeira)
 1. Direção: `openmontage`
 2. Referência, se houver: `rea-video`
 3. Gancho e formato: `short-form-video`
@@ -20,12 +21,15 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 14. Análise do áudio: `earshot`
 15. Medidas por plataforma: `video-delivery-specs`
 
+- **Onde começa:** vídeo **do zero** (sem gravação nem roteiro; no máximo fotos, marca ou referência visual) e pedido de roteiro, gancho ou ideia começam na **0**, sem pedir autorização; quando o pedido é o vídeo, seguem até a 15. Vídeo **já gravado** começa na **1**; a `gyo-narrativa` entra se a pessoa pedir roteiro. **Roteiro pronto da pessoa** é respeitado: a 0 só mexe nele se ela pedir.
+- **Usar todas as skills possíveis (operador, 31/12/2026).** A pergunta em cada etapa é "como esta skill melhora este vídeo?", e não "dá para ficar sem?". Só fica de fora quando não há como usar naquele vídeo ou quando a pessoa pediu para tirar. Usar bem vale mais que encher: legenda, motion e B-roll seguem o acabamento limpo de `conhecimento/`.
+- **Registro e trava:** abrir o trabalho com `job.py novo` (`--do-zero` quando não há gravação) e registrar cada etapa com `job.py etapa` na hora em que ela é feita: skill usada, substituta com motivo ou motivo de não caber. O `entregar.py` não entrega o vídeo final com etapa sem resposta. Nunca registrar como usada uma skill que não foi lida e aplicada.
 - **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. **Principal não deu, a substituta da tabela é obrigatória (operador, 30/12/2026):** fazer à mão só depois de tentar todas as opções da linha. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
-- **Skill criada por nós só entra com o "sim" da pessoa (operador, 29/12/2026).** O padrão é sempre o processo acima, do OpenMontage até a etapa 15. Vale para `gyo-ecommerce`, `gyo-falado`, `gyo-narrativa`, `formatos`, `estilo-hanah`, `guia-de-estilo`, `videos-quiropraxia`, `videos-cobertura-eventos`, `dra-patricia`, skills de cliente, de estilo e as que forem criadas depois, mesmo que a descrição da skill diga para usar sozinha.
+- **As outras skills criadas por nós só entram com o "sim" da pessoa (operador, 29/12/2026).** A exceção é a `gyo-narrativa`, que é a etapa 0. O padrão é sempre o processo acima. Vale para `gyo-ecommerce`, `gyo-falado`, `formatos`, `estilo-hanah`, `guia-de-estilo`, `videos-quiropraxia`, `videos-cobertura-eventos`, `dra-patricia`, skills de cliente, de estilo e as que forem criadas depois, mesmo que a descrição da skill diga para usar sozinha.
   - Se uma delas parecer útil naquele vídeo, **pergunte antes de abrir e usar**, uma vez, em palavras simples: o que ela muda e a opção de seguir no processo padrão. Ex.: "Este vídeo combina com o modelo de pessoa falando com animação em 3D. Quer usar ou sigo no processo padrão?"
   - "Não", dúvida ou falta de resposta sobre isso: processo padrão. O "sim" vale só para aquele vídeo ou bloco. Se a pessoa já pediu a skill pelo nome, não pergunte de novo.
-  - Sugestões possíveis: vídeo de produto ou link de anúncio → `gyo-ecommerce` (narração no VoiceStudio local no lugar da etapa 11; registra os ajustes na memória dela); pessoa falando, dica ou lista → `gyo-falado`; roteiro, gancho ou ideia de vídeo do zero → `gyo-narrativa` (no lugar das etapas 3 e 4); várias versões do mesmo bruto para testar → `formatos`; cobertura de evento → `videos-cobertura-eventos`; sessão de quiropraxia → `videos-quiropraxia`; referências novas para virar guia → `guia-de-estilo`; "estilo Hanah" → `estilo-hanah`.
-  - Só ver o cardápio não precisa de "sim": em "quais modelos de vídeo existem?", responder na hora com a lista descrita e a página visual da `gyo-narrativa` (operador, 30/12/2026).
+  - Sugestões possíveis: vídeo de produto ou link de anúncio → `gyo-ecommerce` (narração no VoiceStudio local no lugar da etapa 11; registra os ajustes na memória dela); pessoa falando, dica ou lista → `gyo-falado`; várias versões do mesmo bruto para testar → `formatos`; cobertura de evento → `videos-cobertura-eventos`; sessão de quiropraxia → `videos-quiropraxia`; referências novas para virar guia → `guia-de-estilo`; "estilo Hanah" → `estilo-hanah`.
+  - Cardápio: em "quais modelos de vídeo existem?", responder na hora com a lista descrita e a página visual da `gyo-narrativa` (operador, 30/12/2026).
 - **Não criar skill sem pedido (operador, 29/12/2026).** Só gerar uma skill quando a pessoa pedir uma skill. "Atualiza o conhecimento" ou "salva os aprendizados" é anotar nos arquivos que já existem (memória, `conhecimento/`, `clientes/`, processo), nunca criar skill.
 - `conhecimento/`, modelos, estilos aprovados, agentes `gyo-*` e skills de cliente ou do legado são consulta: entram quando o operador pedir naquele vídeo. O que ele pedir na conversa vence o processo.
 - `clientes/<cliente>/` é fonte de **fatos e marca**. Nunca leve dado de um cliente para outro.
@@ -34,7 +38,7 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 `vídeos-brutos/<cliente>/` originais · `referências/<cliente>/` vídeos de inspiração (só para estudo) · `processamento/<job-id>/` sessão técnica (manifesto, análise, timeline, renders) · `exportação/<cliente>/` entregas · `clientes/<cliente>/` fatos e restrições · `biblioteca/` ativos com licença · `conhecimento/` princípios, preferências e correções com escopo · `maestro/` catálogo, auditoria, testes e ferramentas.
 
 ## Ferramentas próprias (Python padrão, rodar da raiz)
-`maestro/ferramentas/job.py` (novo/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior) · `preflight.py` · `avisar.py` (fala em voz alta quando o vídeo é entregue; só liga se a pessoa pedir). Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.
+`maestro/ferramentas/job.py` (novo/etapa/etapas/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior; exige as etapas respondidas) · `preflight.py` · `avisar.py` (fala em voz alta quando o vídeo é entregue; só liga se a pessoa pedir). Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.
 
 ## Ambiente compartilhado (Windows e Mac)
 Esta pasta vem de um repositório **público**, usado por várias pessoas; ao abrir a sessão, ela se atualiza sozinha. Dados de clientes (`clientes/`), preferências e vídeos ficam só neste computador e, se a pessoa tiver, no **cofre** dela: nunca os coloque em outro arquivo do projeto.

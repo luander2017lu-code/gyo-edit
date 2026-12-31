@@ -12,7 +12,7 @@ Princípios que valem para qualquer vídeo.
 | U5 | A voz sobressai: inteligibilidade acima da trilha | valor de partida ~24 dB voz/música em vídeo de fala; medir e ajustar ao material |
 | U6 | Loudness de entrega ~ -14 LUFS integrado, pico ≤ -1,5 dBTP | redes sociais; outra plataforma = outra spec (`video-delivery-specs`). Se a pessoa pedir voz mais alta, até -12,5 LUFS com pico ≤ -1 dBTP funcionou (31/12/2026) |
 | U7 | Cor do bruto preservada; só correção técnica | salvo pedido |
-| U8 | Acabamento limpo vale mais que quantidade de efeitos | nenhum efeito é obrigatório |
+| U8 | Acabamento limpo vale mais que quantidade de efeitos | as etapas do processo são obrigatórias; quantidade de efeitos, não |
 | U9 | Texto dentro da área segura e longe das bordas (corte do Instagram); não tampar rosto, ação ou textos que já estão na imagem | vertical 1080x1920: texto em ~110–970 px de largura e acima de ~1450 px de altura foi o limite prático validado em 14/12 |
 | U10 | Correção pontual: mexer só no que foi pedido e preservar o resto; nova entrega substitui a última versão do mesmo vídeo | sempre |
 | U11 | Conferir o render final (quadros e áudio) antes de entregar; dizer o que não foi conferido | sempre |

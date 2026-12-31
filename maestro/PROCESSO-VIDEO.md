@@ -1,34 +1,41 @@
-# Processo de vídeo (definido pelo operador em 19/12/2026)
-Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, sem precisar de barra ou nome de skill. Direção: OpenMontage. Siga as etapas na ordem e **leia a skill da etapa antes de usá-la**.
+# Processo de vídeo (definido pelo operador em 19/12/2026, ampliado em 31/12/2026)
+Vale para **todo** pedido de criar, editar ou revisar vídeo, de **qualquer pessoa** que use o GYO EDIT, sem precisar de barra ou nome de skill. Roteiro: `gyo-narrativa`. Direção: OpenMontage. Siga as etapas na ordem e **leia a skill da etapa antes de usá-la**.
 
 | # | Etapa | Skill | Entra quando | Como rodar aqui |
 |---|---|---|---|---|
+| 0 | Roteiro e direção criativa | `gyo-narrativa` | todo vídeo do zero e todo pedido de roteiro, gancho ou ideia | entra sozinha, antes de qualquer outra; o roteiro dela (conceito, abertura, falas, texto na tela, cenas) é a base das etapas seguintes; vídeo já gravado começa na 1 |
 | 1 | Direção | `openmontage` | sempre | `AGENT_GUIDE.md` em `~/ferramentas-video/repositorios/OpenMontageInc__OpenMontage/`; escolher o pipeline em `pipeline_defs/`; as pausas de aprovação são as dele |
 | 2 | Referência | `rea-video` | há vídeo de referência | `~/ferramentas-video/rea-video/.venv/Scripts/rea-video.exe decompose <video> -o processamento/<job-id>/analise/<ref> --lang en --workers 2`, um vídeo por vez, em segundo plano e logo no começo (~8 min para 52 s de vídeo neste PC); depois `summary` e a revisão das imagens (`review` e `apply-review`), obrigatória: sem ela, gravação real sai marcada como IA ou 3D; extrair ritmo, estrutura, texto, motion e som; não reutilizar imagem, voz ou música da referência |
-| 3 | Gancho e formato | `short-form-video` | sempre | abertura, ordem, retenção, área segura |
-| 4 | Textos e chamadas | `copywriting` | há texto na tela, narração ou CTA novo | legenda de fala continua fiel ao que foi dito |
+| 3 | Gancho e formato | `short-form-video` | sempre | abertura, ordem, retenção, área segura; com roteiro da etapa 0, ajusta ritmo e formato sem reescrever |
+| 4 | Textos e chamadas | `copywriting` | há texto na tela, narração ou CTA novo | legenda de fala continua fiel ao que foi dito; com roteiro da etapa 0, só lapida textos de tela e chamada |
 | 5 | Transcrição | Whisper (faster-whisper local) | há fala | Python `~/ferramentas-video/whisperx/Scripts/python.exe`, modelo `mobiuslabsgmbh/faster-whisper-large-v3-turbo`, `int8`, com tempo por palavra; passar o áudio como array numpy (wav 16 kHz), porque abrir o arquivo direto falha |
 | 6 | Corte e exportação | `ffmpeg-skill` | sempre | corte da fala e tratamento dos arquivos aqui; a exportação final usa a mesma skill no fechamento |
 | 7 | Montagem | `hyperframes` + `hyperframes-cli` | sempre | motor já escolhido pelo operador: não perguntar Remotion × HyperFrames; registrar `render_runtime: hyperframes` |
-| 8 | Legenda, títulos, motion e transições | `hyperframes-registry` | sempre que houver esses elementos | procurar bloco pronto antes de criar à mão |
-| 9 | B-roll | `motion-broll` | a fala pede apoio visual | |
-| 10 | Recorte de pessoa | `object-separation` | há troca de fundo ou texto atrás da pessoa | SAM 2 neste PC: ~20 s por quadro; avisar o tempo antes de rodar trecho longo |
+| 8 | Legenda, títulos, motion e transições | `hyperframes-registry` | sempre que couber | procurar bloco pronto antes de criar à mão |
+| 9 | B-roll | `motion-broll` | sempre que couber: procurar os trechos que ficam mais claros com imagem | poucas inserções e bem escolhidas |
+| 10 | Recorte de pessoa | `object-separation` | há pessoa em cena e o recorte ajuda (texto ou motion atrás dela, troca de fundo) | SAM 2 neste PC: ~20 s por quadro; avisar o tempo antes de rodar trecho longo |
 | 11 | Narração | `elevenlabs:text-to-speech` | o vídeo precisa de voz que não foi gravada | usa os créditos da conta da pessoa: conferir saldo e pedir o ok antes; não repetir geração; não comprar crédito nem mudar de plano |
-| 12 | Música, efeitos e imagens | música: Mixkit; efeitos: `openverse-sfx`; imagens: Openverse | sempre que houver som ou imagem de apoio | música: faixa pronta de `biblioteca/musica/mixkit/` ou nova do site, escolhida pelo clima do vídeo; efeitos: primeiro a biblioteca local `biblioteca/sfx/` (950 sons CC0); imagens: `https://api.openverse.org/v1/images/` com `license=cc0,pdm`. Tudo gratuito |
+| 12 | Música, efeitos e imagens | música: Mixkit; efeitos: `openverse-sfx`; imagens: Openverse | sempre que couber | música: faixa pronta de `biblioteca/musica/mixkit/` ou nova do site, escolhida pelo clima do vídeo; efeitos: primeiro a biblioteca local `biblioteca/sfx/` (950 sons CC0); imagens: `https://api.openverse.org/v1/images/` com `license=cc0,pdm`. Tudo gratuito |
 | 13 | Ritmo com a música | `beat-sync-editing` | há música | |
 | 14 | Análise do áudio | `earshot` | sempre, no vídeo final | volume, pico e sincronia; e transcrever de novo o áudio final (etapa 5) para pegar fala duplicada, cortada ou fora de ordem |
 | 15 | Medidas por plataforma | `video-delivery-specs` | sempre | conferir o arquivo final contra a plataforma do pedido |
 
 ## Como as etapas se encaixam
-- **Skills criadas por nós** (`gyo-ecommerce`, `gyo-falado`, `gyo-narrativa`, de cliente ou de estilo) não fazem parte das etapas. Se uma parecer útil, perguntar antes de usar; sem um "sim" para aquele vídeo, seguir só este processo. Regra completa no `CLAUDE.md`.
-- **Com o "sim" para a `gyo-narrativa`,** o roteiro dela ocupa as etapas 3 e 4, e o resto segue igual. Ela serve para antes de gravar; escolher e ordenar trechos já gravados continua neste processo.
-- **A ordem é essa.** Etapa que o vídeo não precisa é pulada. Se uma etapa depende de algo de outra mais à frente, só esse dado é adiantado: a transcrição pode sair antes do gancho quando o gancho vem da fala gravada; a narração sai antes da montagem quando é ela que dá o tempo; formato e resolução são definidos antes de montar.
+- **Dois caminhos (operador, 31/12/2026):**
+  - **Do zero** (não há gravação nem roteiro; no máximo fotos, marca ou referência visual): `job.py novo --do-zero` → 0 → 1 → ... → 15. O roteiro da 0 vai para a pessoa aprovar junto com a primeira pausa do OpenMontage.
+  - **Já gravado:** `job.py novo --entrada` → 1 → ... → 15. A 0 entra se a pessoa pedir roteiro, por exemplo de uma parte que será gravada ou narrada. Escolher e ordenar falas gravadas é das etapas 1 e 3.
+  - **Roteiro pronto da pessoa:** respeitar. A 0 só mexe se ela pedir; registrar como "não cabe" com `--pedido-da-pessoa`.
+  - **Só roteiro, sem vídeo agora:** usar a `gyo-narrativa` e parar na entrega do texto.
+- **Usar todas as skills possíveis.** Pular uma etapa só quando não há como usá-la naquele vídeo ou quando a pessoa pediu para tirar. "Não achei necessário" não é motivo.
+- **Registrar cada etapa na hora:** `python maestro/ferramentas/job.py etapa <job> <n>` com `--skill x --uso "o que mudou no vídeo"`, `--reserva x --motivo "..."` ou `--nao-cabe --motivo "..."`. `job.py etapas <job>` mostra o que falta. As etapas 1, 3, 6, 7, 14 e 15 valem para todo vídeo e só saem a pedido da pessoa. O `entregar.py` recusa o vídeo final com etapa sem resposta, ou com a 14 e a 15 feitas antes do último render.
+- **As outras skills criadas por nós** (`gyo-ecommerce`, `gyo-falado`, `formatos`, de cliente ou de estilo) não fazem parte das etapas. Se uma parecer útil, perguntar antes de usar; sem um "sim" para aquele vídeo, seguir só este processo. Regra completa no `CLAUDE.md`.
+- **A ordem é essa.** Se uma etapa depende de algo de outra mais à frente, só esse dado é adiantado: a transcrição pode sair antes do gancho quando o gancho vem da fala gravada; a narração sai antes da montagem quando é ela que dá o tempo; formato e resolução são definidos antes de montar.
 - **Paradas:** só as do OpenMontage, mais a pergunta sobre usar uma skill nossa, feita junto com a primeira delas quando der. As perguntas e aprovações próprias das outras skills entram junto nelas, sem criar paradas extras.
-- **Revisão de vídeo pronto:** refazer só as etapas afetadas pelo pedido, e sempre 14 e 15.
+- **Revisão de vídeo pronto:** refazer só as etapas afetadas pelo pedido, e sempre 14 e 15. Em trabalho novo, `job.py etapas <job> --herdar <job-anterior>` traz as que não mudaram.
 - **Skill falhou, não serve ou está sem crédito:** trocar sozinho pela próxima da tabela abaixo, sem parar, e contar no relatório. **A substituta é obrigatória (operador, 30/12/2026):**
   - Ler e tentar a próxima da linha, na ordem. Fazer à mão só depois de todas falharem ou não servirem, com o motivo de cada uma.
   - Ler a skill e não usar nada dela conta como não usada: vale a mesma troca.
-  - Antes de entregar, passar pelas 15 etapas e anotar em cada uma: skill usada, substituta usada ou etapa que o vídeo não precisa. Se alguma foi pulada sem tentar a substituta, voltar e fazer.
+  - Antes de entregar, conferir com `job.py etapas`. Se alguma foi pulada sem tentar a substituta, voltar e fazer.
   - No relatório, dizer qual substituta entrou e por quê. Nunca dar a entender que não havia opção sem conferir a tabela.
 - **"Modelo" ou "nesse estilo" quer dizer visual (operador, 31/12/2026):** quando a pessoa pede um modelo ou manda referência de estilo, copiar a edição (legenda, B-roll, motion, cortes, transições, cor, trilha e efeitos). Assunto, formato de conteúdo e roteiro da referência não vão junto, salvo pedido. Exceção: os modelos de **roteiro** da `gyo-narrativa`, quando a conversa é sobre roteiro.
 - **Pedido do operador naquele vídeo vence o processo.** Estilo aprovado entra quando ele pedir.
@@ -40,6 +47,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 
 | Função | 1ª | 2ª | 3ª | Última |
 |---|---|---|---|---|
+| Roteiro | `gyo-narrativa` | `short-form-video` + `copywriting` | | |
 | Direção | `openmontage` | `motion-video-director` | | |
 | Referência | `rea-video` | `reverse-any-video` (a ferramenta dela é paga: não comprar) | análise à mão: quadros, transcrição e `earshot` | |
 | Gancho e formato | `short-form-video` | `social` | | |
