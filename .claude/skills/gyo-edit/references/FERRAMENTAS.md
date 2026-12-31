@@ -16,7 +16,6 @@ Rode sempre a partir da raiz `<raiz do workspace>`. Estado atual: `python maestr
 | `job.py verificar <job>` / `job.py retomar <job>` / `job.py listar` | brutos intactos? / onde parou / jobs |
 | `python maestro/ferramentas/qa.py <render> --job <job> --largura 1080 --altura 1920 --fps 30 --duracao-min 20 --duracao-max 60 --folha [--caixas caixas.json] [--revisao revisao.json]` | QA técnico: decodificação, trilhas, resolução, fps, duração, vídeo×áudio, tela preta, silêncio, LUFS, pico, licenças, caixas de texto declaradas; itens editoriais ficam "não verificado" até haver `revisao.json` |
 | `python maestro/ferramentas/entregar.py <job> <render> --nome <nome>` | entrega em `exportação/<cliente>/<nome>_vNN.ext` substituindo a última versão do mesmo vídeo (`--nova-versao` mantém a anterior); exige QA sem bloqueio do mesmo arquivo (hash) e as etapas do processo respondidas; `--previa` entrega como `_PREVIA_vNN` |
-| `python maestro/ferramentas/catalogo.py [--buscar "necessidade"]` | catálogo de skills/agentes/MCPs/executáveis; busca candidatos (PT→EN) |
 
 `revisao.json` (itens: `sentido_fala`, `legenda_fiel`, `ortografia_ptbr`, `safe_area_visual`, `continuidade`, `identidade_marca`, `dados_confirmados`, `briefing`): `[{"id":"legenda_fiel","estado":"passou","evidencia":"legendas conferidas com a transcrição final, 0 divergências"}]`.
 
@@ -52,7 +51,7 @@ Rode sempre a partir da raiz `<raiz do workspace>`. Estado atual: `python maestr
 
 ## Som
 - MCP **earshot**: `measure` (LUFS/pico), `timeline` (o que soa quando), `critique`, `make`/`sfx_render` (criar efeitos sem licença de terceiros). Medição não é escuta: diga isso no relatório.
-- Biblioteca real: `~/Sounds/SFX/` (`openverse/` e `uisfx-cc0/`, licenças em `CREDITS.csv` e `LICENSE*`). Ver `biblioteca/INDICE.md`.
+- Biblioteca real: `biblioteca/sfx/` (`openverse/` e `uisfx-cc0/`, licenças em `CREDITS.csv` e `LICENSE*`). Ver `biblioteca/INDICE.md`.
 - ElevenLabs (MCP e plugin): voz, música, efeitos. **Gasta créditos:** confira saldo (`account_get_usage`), peça autorização, nunca repita geração para "tentar de novo".
 
 ## Opcionais

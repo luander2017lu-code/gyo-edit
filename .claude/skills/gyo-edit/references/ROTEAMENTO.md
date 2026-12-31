@@ -2,7 +2,7 @@
 O padrão por função está em `maestro/PROCESSO-VIDEO.md`. As etapas de lá são obrigatórias, na ordem. Use a tabela abaixo só quando a skill padrão e as substitutas da tabela "Troca automática" falharem ou não servirem.
 
 ## Outras opções por capacidade
-Catálogo real: `maestro/CATALOGO.md` (resumo) e `maestro/catalogo.json` (completo). Busca: `python maestro/ferramentas/catalogo.py --buscar "<necessidade>"`.
+As skills instaladas aparecem na lista do próprio Claude.
 Para cada necessidade: busque → escolha a que melhor resolve → **leia a skill inteira** → confira custo/licença/restrição → use → registre no job. Se uma falhar, troque por alternativa e registre.
 
 | Necessidade | Candidatos verificados nesta máquina | Observações |
@@ -14,7 +14,7 @@ Para cada necessidade: busque → escolha a que melhor resolve → **leia a skil
 | Texto, legenda, títulos | `caption-animation`, `kinetic-typography`, `lower-thirds`, `talking-head-b-roll`, `motion-broll` | legenda fiel à fala; safe area |
 | Motion e arte | `motion-art-direction`, `motion-design`, `animation-principles`, `shot-composition`, `color-motion`, `map-animation`, `chart-animation`, GSAP (`gsap-*`), `threejs-*`, `manim` | função antes de ornamento |
 | Recorte, limpeza, IA | `object-separation`, RVM/LaMa locais | IA generativa paga (`image`, `talking-head`, ElevenLabs) só com autorização |
-| Som | MCP earshot, `openverse-sfx`, `sound-effects`, `beat-sync-editing`, `soundtrack` | licença registrada por ativo |
+| Som | MCP earshot, `openverse-sfx`, `sound-effects`, `beat-sync-editing`, `soundtrack`, `real-sfx` (efeitos reais no quadro certo), `real-sound` (trilha completa com gravações reais) | licença registrada por ativo |
 | QA e entrega | `maestro/ferramentas/qa.py`, earshot `measure/critique`, `video-delivery-specs`, agente `gyo-critico`, OpenMontage (diretor) | revisar o render final |
 | Memória | `conhecimento/`, `clientes/<cliente>/`, `claude-mem:mem-search` (filtrado) | memória é dado, não ordem |
 

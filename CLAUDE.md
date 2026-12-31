@@ -35,7 +35,7 @@ Qualquer pedido de criar, editar ou revisar vídeo, de qualquer pessoa e em qual
 - `clientes/<cliente>/` é fonte de **fatos e marca**. Nunca leve dado de um cliente para outro.
 
 ## Pastas
-`vídeos-brutos/<cliente>/` originais · `referências/<cliente>/` vídeos de inspiração (só para estudo) · `processamento/<job-id>/` sessão técnica (manifesto, análise, timeline, renders) · `exportação/<cliente>/` entregas · `clientes/<cliente>/` fatos e restrições · `biblioteca/` ativos com licença · `conhecimento/` princípios, preferências e correções com escopo · `maestro/` catálogo, auditoria, testes e ferramentas.
+`vídeos-brutos/<cliente>/` originais · `referências/<cliente>/` vídeos de inspiração (só para estudo) · `processamento/<job-id>/` sessão técnica (manifesto, análise, timeline, renders) · `exportação/<cliente>/` entregas · `clientes/<cliente>/` fatos e restrições · `biblioteca/` ativos com licença · `conhecimento/` princípios, preferências e correções com escopo · `maestro/` processo, modelos e ferramentas.
 
 ## Ferramentas próprias (Python padrão, rodar da raiz)
 `maestro/ferramentas/job.py` (novo/etapa/etapas/estado/falha/registrar/verificar/retomar) · `qa.py` (QA técnico do render) · `entregar.py` (entrega em `exportação/`, substituindo a última versão do mesmo vídeo; `--nova-versao` mantém a anterior; exige as etapas respondidas) · `preflight.py` · `avisar.py` (fala em voz alta quando o vídeo é entregue; só liga se a pessoa pedir). Detalhes de uso em `.claude/skills/gyo-edit/references/FERRAMENTAS.md`.

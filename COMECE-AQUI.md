@@ -85,7 +85,17 @@ Se quiser que o computador fale em voz alta quando um vídeo ficar pronto, peça
 
 ## Modelos prontos da GYO
 
-O ambiente tem modelos próprios, como o de vídeo de produto e o de pessoa falando com animação em 3D. O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado" ou "use o modelo de e-commerce".
+O ambiente tem modelos próprios:
+
+- **E-commerce:** vídeo de produto a partir do link do anúncio.
+- **Vídeo falado:** pessoa falando, com animação em 3D que explica a fala.
+- **Formatos:** várias versões do mesmo vídeo para testar qual funciona melhor.
+- **Cobertura de evento:** a voz de quem está no palco conduz o vídeo.
+- **Quiropraxia:** vídeos curtos de atendimento.
+- **Estilo Hanah:** visual inspirado nos Reels da criadora Hanah Franklin.
+- **Guia de estilo:** estuda vídeos de referência e escreve o guia para os próximos.
+
+O Claude pode sugerir um deles, mas **só usa se você disser que sim**. Sem isso, ele segue o processo padrão. Se já souber que quer, escreva no pedido: "use o modelo de vídeo falado" ou "use o modelo de e-commerce".
 
 ## O que acontece depois do pedido
 
