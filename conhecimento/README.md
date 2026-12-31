@@ -12,3 +12,5 @@ Consulta, não regra: o processo em vigor é `maestro/PROCESSO-VIDEO.md`.
 | `roteiros-usados.json` | o que a skill `gyo-narrativa` já usou em cada conta (modelo, gancho, emoção, formato), para não repetir; nasce no primeiro roteiro | não |
 | `ecommerce/` | o que a skill `gyo-ecommerce` aprendeu com quem usa este computador e as vozes escolhidas | não |
 | `../clientes/<cliente>/FATOS.md` | fatos, marca e restrições de um cliente | não |
+| `../clientes/<cliente>/modelos/INDICE.md` | estilos de vídeo que o próprio cliente escolheu, com ficha e capa (se existir) | não |
+| `../clientes/<cliente>/cor/COR.md` | padrão de cor do cliente e o ajuste pronto (se existir) | não |

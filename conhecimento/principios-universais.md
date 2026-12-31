@@ -10,7 +10,7 @@ Princípios que valem para qualquer vídeo.
 | U3 | Nunca inventar preço, data, nome, medida, depoimento, pergunta, resultado ou promessa; números na tela vêm de fonte do cliente | sempre |
 | U4 | Licença compatível com uso comercial para tudo que não é do cliente (CC0/PDM por padrão; CC-BY com crédito; nunca NC/ND); não reaproveitar imagem, voz, música ou rosto de referências | sempre |
 | U5 | A voz sobressai: inteligibilidade acima da trilha | valor de partida ~24 dB voz/música em vídeo de fala; medir e ajustar ao material |
-| U6 | Loudness de entrega ~ -14 LUFS integrado, pico ≤ -1,5 dBTP | redes sociais; outra plataforma = outra spec (`video-delivery-specs`) |
+| U6 | Loudness de entrega ~ -14 LUFS integrado, pico ≤ -1,5 dBTP | redes sociais; outra plataforma = outra spec (`video-delivery-specs`). Se a pessoa pedir voz mais alta, até -12,5 LUFS com pico ≤ -1 dBTP funcionou (31/12/2026) |
 | U7 | Cor do bruto preservada; só correção técnica | salvo pedido |
 | U8 | Acabamento limpo vale mais que quantidade de efeitos | nenhum efeito é obrigatório |
 | U9 | Texto dentro da área segura e longe das bordas (corte do Instagram); não tampar rosto, ação ou textos que já estão na imagem | vertical 1080x1920: texto em ~110–970 px de largura e acima de ~1450 px de altura foi o limite prático validado em 14/12 |
@@ -31,3 +31,6 @@ Princípios que valem para qualquer vídeo.
 - **Narrativa (30/12/2026):** o começo promete e o fim cumpre do mesmo jeito; cena estranha só com motivo, ligada a uma emoção que cabe em uma palavra; algo em jogo aparece na tela, não só na fala; uma chamada só, depois da entrega. Base: `metodo-abraham-arquivo-unico.md` e `viral-retencao-narrativa-arquivo-unico.md`.
 - **Resultado de teste ou desafio (30/12/2026):** o roteiro prevê, a gravação decide. Nunca fingir.
 - **Palavra solta no começo ou no fim (29/12/2026):** só usar se a boca de alguém em cena confirmar quem falou.
+- **Contraste antes de velocidade (31/12/2026, estudo de 9 vídeos):** o que segura é mudar algo a cada poucos segundos (câmera, luz, cor, tamanho da letra, assunto), não só cortar mais. Tirar a cor funciona quando marca a dificuldade, não como enfeite.
+- **Comparação "sem e com" (31/12/2026):** no trecho da prova, tirar trilha e efeitos para a pessoa julgar sozinha; mesmo trecho e mesmo volume nos dois lados, sem piorar o "sem".
+- **Ideia abstrata vira coisa (31/12/2026):** trocar o conceito por um objeto que se vê (peso, caixa, porta, luz) explica mais rápido que texto na tela.

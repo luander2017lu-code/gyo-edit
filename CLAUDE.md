@@ -5,7 +5,7 @@ Ambiente editorial autônomo da GYO. **Responda e escreva sempre em português d
 ## Processo de vídeo (obrigatório e automático; definido pelo operador em 19/12/2026)
 Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o operador precisar digitar barra ou citar skill**. Antes de começar, leia `maestro/PROCESSO-VIDEO.md` (quando cada etapa entra e como rodar) e, em cada etapa, leia a skill indicada:
 1. Direção: `openmontage`
-2. Referência, se houver: `reverse-any-video`
+2. Referência, se houver: `rea-video`
 3. Gancho e formato: `short-form-video`
 4. Textos e chamadas: `copywriting`
 5. Transcrição: Whisper local
@@ -20,7 +20,7 @@ Qualquer pedido de criar, editar ou revisar vídeo segue este caminho, **sem o o
 14. Análise do áudio: `earshot`
 15. Medidas por plataforma: `video-delivery-specs`
 
-- **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
+- **Sem crédito, login ou ferramenta: troque sozinho** pela próxima opção da tabela "Troca automática" do `maestro/PROCESSO-VIDEO.md`, sem parar, e conte no relatório. **Principal não deu, a substituta da tabela é obrigatória (operador, 30/12/2026):** fazer à mão só depois de tentar todas as opções da linha. Fora isso, não troque a skill definida. Criatividade, estilo e pausas de aprovação são do OpenMontage.
 - **Skill criada por nós só entra com o "sim" da pessoa (operador, 29/12/2026).** O padrão é sempre o processo acima, do OpenMontage até a etapa 15. Vale para `gyo-ecommerce`, `gyo-falado`, `gyo-narrativa`, skills de cliente, de estilo e as que forem criadas depois, mesmo que a descrição da skill diga para usar sozinha.
   - Se uma delas parecer útil naquele vídeo, **pergunte antes de abrir e usar**, uma vez, em palavras simples: o que ela muda e a opção de seguir no processo padrão. Ex.: "Este vídeo combina com o modelo de pessoa falando com animação em 3D. Quer usar ou sigo no processo padrão?"
   - "Não", dúvida ou falta de resposta sobre isso: processo padrão. O "sim" vale só para aquele vídeo ou bloco. Se a pessoa já pediu a skill pelo nome, não pergunte de novo.

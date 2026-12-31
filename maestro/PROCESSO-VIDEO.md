@@ -4,7 +4,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 | # | Etapa | Skill | Entra quando | Como rodar aqui |
 |---|---|---|---|---|
 | 1 | Direção | `openmontage` | sempre | `AGENT_GUIDE.md` em `~/ferramentas-video/repositorios/OpenMontageInc__OpenMontage/`; escolher o pipeline em `pipeline_defs/`; as pausas de aprovação são as dele |
-| 2 | Referência | `reverse-any-video` | há vídeo de referência | extrair ritmo, estrutura, texto, motion e som; não reutilizar imagem, voz ou música da referência |
+| 2 | Referência | `rea-video` | há vídeo de referência | `~/ferramentas-video/rea-video/.venv/Scripts/rea-video.exe decompose <video> -o processamento/<job-id>/analise/<ref> --lang en --workers 2`, um vídeo por vez, em segundo plano e logo no começo (~8 min para 52 s de vídeo neste PC); depois `summary` e a revisão das imagens (`review` e `apply-review`), obrigatória: sem ela, gravação real sai marcada como IA ou 3D; extrair ritmo, estrutura, texto, motion e som; não reutilizar imagem, voz ou música da referência |
 | 3 | Gancho e formato | `short-form-video` | sempre | abertura, ordem, retenção, área segura |
 | 4 | Textos e chamadas | `copywriting` | há texto na tela, narração ou CTA novo | legenda de fala continua fiel ao que foi dito |
 | 5 | Transcrição | Whisper (faster-whisper local) | há fala | Python `~/ferramentas-video/whisperx/Scripts/python.exe`, modelo `mobiuslabsgmbh/faster-whisper-large-v3-turbo`, `int8`, com tempo por palavra; passar o áudio como array numpy (wav 16 kHz), porque abrir o arquivo direto falha |
@@ -25,7 +25,11 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 - **A ordem é essa.** Etapa que o vídeo não precisa é pulada. Se uma etapa depende de algo de outra mais à frente, só esse dado é adiantado: a transcrição pode sair antes do gancho quando o gancho vem da fala gravada; a narração sai antes da montagem quando é ela que dá o tempo; formato e resolução são definidos antes de montar.
 - **Paradas:** só as do OpenMontage, mais a pergunta sobre usar uma skill nossa, feita junto com a primeira delas quando der. As perguntas e aprovações próprias das outras skills entram junto nelas, sem criar paradas extras.
 - **Revisão de vídeo pronto:** refazer só as etapas afetadas pelo pedido, e sempre 14 e 15.
-- **Skill falhou, não serve ou está sem crédito:** trocar sozinho pela próxima da tabela abaixo, sem parar, e contar no relatório.
+- **Skill falhou, não serve ou está sem crédito:** trocar sozinho pela próxima da tabela abaixo, sem parar, e contar no relatório. **A substituta é obrigatória (operador, 30/12/2026):**
+  - Ler e tentar a próxima da linha, na ordem. Fazer à mão só depois de todas falharem ou não servirem, com o motivo de cada uma.
+  - Ler a skill e não usar nada dela conta como não usada: vale a mesma troca.
+  - Antes de entregar, passar pelas 15 etapas e anotar em cada uma: skill usada, substituta usada ou etapa que o vídeo não precisa. Se alguma foi pulada sem tentar a substituta, voltar e fazer.
+  - No relatório, dizer qual substituta entrou e por quê. Nunca dar a entender que não havia opção sem conferir a tabela.
 - **Pedido do operador naquele vídeo vence o processo.** Estilo aprovado entra quando ele pedir.
 - **Arquivos:** trabalho em `processamento/`; entrega por `entregar.py`, que substitui a última versão do mesmo vídeo.
 - **Relatório:** caminho do vídeo, o que foi feito, skills usadas e o que não foi conferido.
@@ -36,7 +40,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 | Função | 1ª | 2ª | 3ª | Última |
 |---|---|---|---|---|
 | Direção | `openmontage` | `motion-video-director` | | |
-| Referência | `reverse-any-video` | `rea-video` | | |
+| Referência | `rea-video` | `reverse-any-video` (a ferramenta dela é paga: não comprar) | análise à mão: quadros, transcrição e `earshot` | |
 | Gancho e formato | `short-form-video` | `social` | | |
 | Textos | `copywriting` | `social` | | |
 | Transcrição | Whisper large-v3-turbo local | Whisper `small` local | ElevenLabs Scribe (envia áudio para fora: perguntar) | |
@@ -67,3 +71,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 - **Motion explica a frase**, na palavra em que ela é dita. Em 3D quando pedirem.
 - **Antes de entregar, ampliar** bordas de recorte, mãos e pontas dos objetos que se mexem.
 - **Correção pequena:** comparar com a versão anterior e confirmar que só mudou o pedido.
+- **Pausa depois de um corte (31/12/2026):** medir as pausas no áudio final. Entre o fim de uma fala e o começo da outra, em cenas diferentes, mirar 0,1 a 0,2 s; ruído de boca no meio não conta como fala. Respiro dentro do raciocínio fica.
+- **Luz do cenário (31/12/2026):** manter a luz natural da gravação. Se a legenda não lê em parede clara, escurecer só a faixa do texto ou usar uma cor de texto mais forte; fundo escuro só na cena de destaque.
+- **Redutor de ruído da voz (31/12/2026):** no FFmpeg, `highpass=f=80,afftdn=nr=16:nf=-45,agate=threshold=0.005:ratio=2:range=0.35:attack=2:release=200`, ajustando `nf` ao ruído da gravação. Atrasa o som em 25 ms: descontar para não sair da boca. Medir antes e depois nas pausas, na fala e nas sílabas suaves, e transcrever o resultado. O `arnndn` (RNNoise) comeu pedaços de fala no teste.
+- **Pele (31/12/2026):** vídeo HDR do iPhone: ajustar a cor direto no HDR, porque converter antes achata o rosto. Conferir sombra e luz da pele, não só a média.
