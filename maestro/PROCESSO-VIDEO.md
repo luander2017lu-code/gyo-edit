@@ -30,6 +30,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
   - Ler a skill e não usar nada dela conta como não usada: vale a mesma troca.
   - Antes de entregar, passar pelas 15 etapas e anotar em cada uma: skill usada, substituta usada ou etapa que o vídeo não precisa. Se alguma foi pulada sem tentar a substituta, voltar e fazer.
   - No relatório, dizer qual substituta entrou e por quê. Nunca dar a entender que não havia opção sem conferir a tabela.
+- **"Modelo" ou "nesse estilo" quer dizer visual (operador, 31/12/2026):** quando a pessoa pede um modelo ou manda referência de estilo, copiar a edição (legenda, B-roll, motion, cortes, transições, cor, trilha e efeitos). Assunto, formato de conteúdo e roteiro da referência não vão junto, salvo pedido. Exceção: os modelos de **roteiro** da `gyo-narrativa`, quando a conversa é sobre roteiro.
 - **Pedido do operador naquele vídeo vence o processo.** Estilo aprovado entra quando ele pedir.
 - **Arquivos:** trabalho em `processamento/`; entrega por `entregar.py`, que substitui a última versão do mesmo vídeo.
 - **Relatório:** caminho do vídeo, o que foi feito, skills usadas e o que não foi conferido.
