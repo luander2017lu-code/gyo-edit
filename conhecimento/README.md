@@ -1,11 +1,11 @@
 # Conhecimento
-Consulta, não regra: o processo em vigor é `maestro/PROCESSO-VIDEO.md`.
+Consulta, não regra: o processo em vigor é `maestro/PROCESSO-VIDEO.md`, onde também ficam os aprendizados por tipo de vídeo e o passo a passo de como o ambiente aprende.
 
 | Arquivo | O que guarda | Vai para os outros? |
 |---|---|---|
 | `principios-universais.md` | o que vale para qualquer vídeo | sim |
 | `preferencias-operador.md` | gostos de quem usa este computador (crie quando a pessoa pedir) | não |
-| `correcoes.md` | retornos recebidos em cada vídeo (crie quando precisar) | não |
+| `correcoes.md` | retornos recebidos em cada vídeo, uma linha por retorno (crie no primeiro) | não |
 | `metodo-abraham-arquivo-unico.md` | método Abraham: contraste, contradição e simbolismo, e as 3 engrenagens. **Base principal** de narrativa; se algo divergir, valem os prints dele | sim |
 | `viral-retencao-narrativa-arquivo-unico.md` | pesquisa de gancho, retenção, psicologia e cinema em vídeo curto: técnicas T01 a T36, estruturas por duração e listas de conferência. Complemento forte | sim |
 | `estudo-vyral.md` | como as skills da Vyral (MIT) organizam gancho, roteiro e crítica. Só referência de estrutura; o original está no GitHub deles, não ativo aqui | sim |

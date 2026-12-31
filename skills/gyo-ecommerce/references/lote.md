@@ -41,7 +41,9 @@ Mostrar a lista em uma mensagem curta e **seguir sem esperar**, salvo se a pesso
 4. Ficou pronto e conferido: entregar, `marcar --como feito` e avisar. Não esperar o bloco inteiro.
 5. Um deu errado: anotar, seguir para o próximo e contar no fim.
 
-**Variar dentro do bloco:** não repetir gancho, música nem cor de abertura em dois vídeos do mesmo bloco. O visual pode repetir se for o melhor para o produto. A voz segue o padrão ou o pedido.
+**Primeiro bloco de uma pessoa:** entregar um vídeo e esperar o ok antes de fazer os outros. Refazer um é rápido; refazer cinco, não.
+
+**Variar dentro do bloco:** não repetir gancho, música nem cor de abertura em dois vídeos do mesmo bloco. O visual pode repetir se for o melhor para o produto, mas pelo menos um vídeo do bloco sai num formato diferente dos outros, sempre com foto real. A voz segue o padrão ou o pedido.
 
 **Tempo:** avisar no começo. Num notebook sem placa de vídeo, só a narração de 5 vídeos leva de 2 a 4 horas.
 

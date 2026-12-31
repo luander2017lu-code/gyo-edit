@@ -68,6 +68,8 @@ Seus vídeos, clientes e preferências não são alterados.
 
 ## Levar os seus dados para outro computador (cofre)
 
+A cada correção ou elogio seu, o Claude anota o que aprendeu e usa nos próximos vídeos. Isso fica só com você.
+
 O cofre guarda os seus clientes, preferências e o que o Claude aprendeu com você em um projeto **privado** na sua conta do GitHub. Só abre quem entra nela. Este ambiente é público; o cofre não.
 
 - **Criar (uma vez):** peça "crie o meu cofre com os clientes [nomes]".

@@ -1,6 +1,6 @@
 {
   "name": "gyo-edit",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "Instala e atualiza o ambiente de vídeo GYO EDIT (Windows e Mac).",
   "type": "module",

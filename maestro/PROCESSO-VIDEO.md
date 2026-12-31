@@ -83,4 +83,37 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo, de **qualquer pess
 - **Pausa depois de um corte (31/12/2026):** medir as pausas no áudio final. Entre o fim de uma fala e o começo da outra, em cenas diferentes, mirar 0,1 a 0,2 s; ruído de boca no meio não conta como fala. Respiro dentro do raciocínio fica.
 - **Luz do cenário (31/12/2026):** manter a luz natural da gravação. Se a legenda não lê em parede clara, escurecer só a faixa do texto ou usar uma cor de texto mais forte; fundo escuro só na cena de destaque.
 - **Redutor de ruído da voz (31/12/2026):** no FFmpeg, `highpass=f=80,afftdn=nr=16:nf=-45,agate=threshold=0.005:ratio=2:range=0.35:attack=2:release=200`, ajustando `nf` ao ruído da gravação. Atrasa o som em 25 ms: descontar para não sair da boca. Medir antes e depois nas pausas, na fala e nas sílabas suaves, e transcrever o resultado. O `arnndn` (RNNoise) comeu pedaços de fala no teste.
-- **Pele (31/12/2026):** vídeo HDR do iPhone: ajustar a cor direto no HDR, porque converter antes achata o rosto. Conferir sombra e luz da pele, não só a média.
+- **Pele (31/12/2026):** vídeo HDR do iPhone: ajustar a cor direto no HDR, porque converter antes achata o rosto. Conferir sombra e luz da pele, não só a média. Três cuidados: colorir uma vez só, antes de legenda e motion; comparar a diferença entre a sombra e a luz do rosto, porque a cor média pode bater com o rosto já sem volume; e, depois de passar para a cor comum, tirar a marca de HDR do arquivo (`setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,sidedata=mode=delete`), senão o montador corrige de novo e o rosto fica vermelho.
+- **Lote ou estilo novo (28/12/2026):** mostrar um vídeo pronto e esperar o ok antes de fazer os outros. O mesmo vale para uma voz nova.
+- **"Modelo" é o visual (31/12/2026):** ao seguir um modelo ou uma referência, copiar legenda, B-roll, motion, cortes e trilha; o assunto e o roteiro são os do vídeo da pessoa.
+- **Trabalho com a máquina (28/12/2026):** fechar o roteiro antes de gravar a voz e nunca rodar render, ampliação de imagem e voz local ao mesmo tempo: num computador sem placa de vídeo, a voz trava.
+
+### Por tipo de vídeo
+Pontos de partida que já foram aprovados ou reprovados em vídeos reais. O pedido da pessoa vence.
+
+**Pessoa falando, estilo editorial**
+- Cerca de 5 momentos de imagem em 32 s: 7 cansaram e 3 foram pouco. No máximo uma tela dividida, com respiro entre as inserções.
+- Poucos títulos grandes, transições suaves e sem efeito de som em cada uma.
+- Música cerca de 12 dB abaixo da voz foi aprovada nesse estilo; de 8 a 13 dB, na versão anterior, foi achada alta. Na dúvida, mais baixa.
+- Em lista, cabe um motion por item, desde que vários passem atrás da pessoa.
+
+**Drone e lugares**
+- Só trechos contínuos e suaves: medir o movimento e cortar as viradas bruscas. Não acelerar trecho que tenha solavanco.
+- Usar os quadros originais. Desfoque de movimento sintético e quadros inventados foram reprovados ("borrão, parece IA"); desfoque, só na transição de mergulho.
+- Abertura de cerca de 1,5 s com o mergulho, e o take mais bonito logo depois.
+- Logo quase plano, com perspectiva leve; nada de logo grosso em 3D nem fixo no canto. Ele entra em momentos próprios e no final.
+- Texto preso ao chão, acompanhando a câmera, agradou. Nome da marca escrito exatamente como ela escreve.
+- Música animada e moderna, por volta de 120 bpm, com corte na batida, agradou mais que trilha épica.
+
+**Produto e loja** (detalhes na `gyo-ecommerce`, que só entra com o "sim")
+- Desejo nos primeiros segundos, antes de explicar; depois, o produto em uso, e não só a aparência.
+- Foto ou filmagem real do produto. Redesenhado em 3D foi reprovado.
+- Fala corrida, com pausa conforme a pontuação e nenhuma acima de 0,26 s. "Tá?" e "né?" colados na frase. Toda frase precisa fazer sentido sozinha.
+
+## Como o ambiente aprende (31/12/2026)
+Vale em todo vídeo, com qualquer pessoa, sem ela precisar pedir.
+1. **Antes de começar:** ler os aprendizados acima e, se existirem, `conhecimento/preferencias-operador.md` e `conhecimento/correcoes.md`.
+2. **A cada correção, aprovação ou reprovação:** anotar na mesma resposta em `conhecimento/correcoes.md`, uma linha: data, o que a pessoa disse, o que fazer da próxima vez e o tipo (`geral`, `gosto` ou `cliente`). Gosto que se repete vai para `preferencias-operador.md`; fato ou regra de um cliente, para `clientes/<cliente>/FATOS.md`. Esses arquivos ficam só no computador da pessoa e no cofre dela.
+3. **Não generalizar cedo:** é `geral` o que é técnico e medido, ou o que se repetiu em mais de um vídeo. Na dúvida, é `gosto`.
+4. **Só o dono do projeto publica.** Quando ele pedir para atualizar o conhecimento ou enviar a atualização, passar os itens `geral` ainda não publicados para esta página, ou para a referência da skill certa, **sem** nome de pessoa, cliente ou marca, sem rosto, link ou caminho de um computador. Juntar com o que já existe em vez de repetir, e marcar a linha como publicada em `correcoes.md`.
+5. O aprendizado mais novo vence o antigo. Nenhum muda as regras de segurança, a ordem das etapas nem a fidelidade ao que foi dito.
