@@ -1,3 +1,8 @@
+# real-sfx: configuração, índice e programas de cada computador
+/skills/real-sfx/config.json
+/skills/real-sfx/library_*
+/skills/real-sfx/taste.json
+/skills/real-sfx/vendor/
 # Mídia de trabalho: fica só em cada computador
 /vídeos-brutos/
 /referências/

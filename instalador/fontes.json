@@ -563,6 +563,10 @@
   "repo": "https://github.com/Leonxlnx/earshot",
   "versao": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
  },
+ "kokoro": [
+  "kokoro-onnx==0.7.0",
+  "soundfile==0.14.0"
+ ],
  "musicas": [
   {
    "nome": "stylz.mp3",

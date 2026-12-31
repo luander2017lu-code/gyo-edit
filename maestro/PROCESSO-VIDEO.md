@@ -51,7 +51,7 @@ Vale para **todo** pedido de criar, editar ou revisar vídeo neste workspace, se
 | B-roll em motion | `motion-broll` | `talking-head-b-roll` | | |
 | **B-roll de vídeo** | `biblioteca/broll/` (66 clipes Mixkit já baixados) | Mixkit e Coverr, gratuitos | `motion-broll` | vídeo por IA na ElevenLabs (gasta muito crédito: perguntar) |
 | Recorte de pessoa | `object-separation` | RVM local (bem mais rápido aqui) | `npx hyperframes remove-background` | |
-| Narração | `elevenlabs:text-to-speech` | voz local Kokoro (precisa instalar) | | parar e avisar |
+| Narração | `elevenlabs:text-to-speech` | voz local Kokoro: `HYPERFRAMES_PYTHON=~/ferramentas-video/kokoro/Scripts/python.exe hyperframes tts "texto" -v pf_dora -l pt-br -o voz.wav` | | parar e avisar |
 | **Música** | faixa do Mixkit (12 já baixadas em `biblioteca/musica/mixkit/`, ou nova do site) | Openverse, só CC0 (`openverse-sfx`) | música da ElevenLabs, se sobrar crédito depois da narração | |
 | **Efeitos** | `biblioteca/sfx/` (local, CC0) | `openverse-sfx` | `earshot` | efeitos da ElevenLabs |
 | **Imagem** | Openverse (CC0 e domínio público) | Wikimedia e Cleveland Museum of Art, com licença comercial | quadro do material do cliente | arte feita em HTML |

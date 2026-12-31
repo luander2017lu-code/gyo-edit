@@ -129,6 +129,10 @@ async function etapas(raiz) {
     if (!existe(bin)) rodar('uv', ['tool', 'install', '--quiet', '--python', '3.12', `earshot[listen,measure,images,mcp] @ git+${F.earshot.repo}@${F.earshot.versao}`], { env: { UV_TOOL_BIN_DIR: path.dirname(bin) } });
     if (!existe(bin)) throw new Error('o programa não apareceu em ' + bin);
   });
+  await etapa('Voz local de reserva (Kokoro)', () => {
+    ambiente(path.join(FV, 'kokoro'), F.kokoro, 'import kokoro_onnx, soundfile');
+    return 'ok (o modelo de voz baixa sozinho no primeiro uso)';
+  });
   await etapa('Músicas', async () => {
     let n = 0;
     for (const m of F.musicas) if (await baixar(m.url, path.join(raiz, 'biblioteca', 'musica', 'mixkit', m.nome), m.bytes)) n++;
