@@ -7,7 +7,7 @@ import readline from 'node:readline/promises';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { WIN, MAC, CASA, FV, SKILLS, ESTADO, existe, lerJson, gravarJson, rodar, python, ligar, guardar, ligarSkills, repositorio, abrirPasta } from './lib.mjs';
+import { WIN, MAC, CASA, FV, SKILLS, ESTADO, existe, lerJson, gravarJson, rodar, python, ligar, guardar, ligarSkills, repositorio, instalarThree, abrirPasta } from './lib.mjs';
 import * as cofre from './cofre.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -108,6 +108,7 @@ async function etapas(raiz) {
     if (faltam().length) rodar('npx', ['-y', 'skills', 'add', 'heygen-com/hyperframes', '-g', '-y', '-a', 'claude-code', '-s', ...faltam()]);
     if (faltam().length) throw new Error('faltaram skills: ' + faltam().join(', '));
   });
+  await etapa('Three.js (cenas 3D)', () => instalarThree(F.three));
   await etapa('Transcrição (Whisper)', () => {
     ambiente(path.join(FV, 'whisperx'), ['faster-whisper==1.2.1', 'numpy'], 'import faster_whisper, numpy');
     if (!existe(path.join(FV, 'whisper'))) ligar(path.join(FV, 'whisperx'), path.join(FV, 'whisper'));

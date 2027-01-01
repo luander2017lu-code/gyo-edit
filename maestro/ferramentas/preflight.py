@@ -62,6 +62,7 @@ def main():
     chk("git", "runtime", exe("git", ("--version",)), False, "versionar a configuração do Maestro")
     chk("uv", "runtime", exe("uv", ("--version",)), False)
     chk("hyperframes", "render", exe("hyperframes", ("--version",)), True, "montagem/render em HTML")
+    chk("threejs", "render", arquivo(os.path.join(FV, "kit-web", "node_modules", "three", "build", "three.module.js")), False, "cenas 3D (WebGL/WebGPU) dentro do HyperFrames")
     chk("yt-dlp", "midia", exe("yt-dlp", ("--version",)), False, "baixar referência pública (com licença)")
     chk("claude-code", "runtime", claude_exe, False, "sessões novas e testes headless")
     chk("earshot", "audio", arquivo(os.path.join(HOME, ".local", "bin", "earshot.exe" if os.name == "nt" else "earshot")), False, "MCP earshot (medir/ouvir/criar sons)")

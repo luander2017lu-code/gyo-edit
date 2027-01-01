@@ -92,6 +92,17 @@ export function repositorio(f, destino) {
   }
 }
 
+/** Three.js na versão exata, em ~/ferramentas-video/kit-web. Os outros pacotes que já estiverem lá continuam. */
+export function instalarThree(versao) {
+  const kit = path.join(FV, 'kit-web'), atual = () => lerJson(path.join(kit, 'node_modules', 'three', 'package.json')).version;
+  if (atual() === versao) return `ok (${versao})`;
+  fs.mkdirSync(kit, { recursive: true });
+  if (!existe(path.join(kit, 'package.json'))) gravarJson(path.join(kit, 'package.json'), { name: 'kit-web', private: true });   // sem ele, o npm instalaria na pasta de cima
+  rodar('npm', ['install', `three@${versao}`, '--save-exact', '--no-audit', '--no-fund'], { cwd: kit });
+  if (atual() !== versao) throw new Error('o Three.js não apareceu em ' + kit);
+  return `${versao} instalado agora`;
+}
+
 /** Abre a pasta no Finder (Mac) ou no Explorer (Windows). Se não der, segue sem avisar. */
 export function abrirPasta(p) {
   try { rodar(WIN ? 'explorer' : MAC ? 'open' : 'xdg-open', [p], { tolerar: true, timeout: 10000 }); } catch { /* sem janela gráfica */ }
